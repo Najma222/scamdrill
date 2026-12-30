@@ -13,7 +13,7 @@ Made for older people, first-time smartphone users, and anyone who answers a lit
 ![Replies by Google Gemini](https://img.shields.io/badge/Typed_replies-Google_Gemini-1f4fd8)
 ![English, Hindi, Kannada](https://img.shields.io/badge/English_%7C_हिंदी_%7C_ಕನ್ನಡ-101828)
 
-<img src="docs/screenshots/home.png" width="24%" alt="Home screen with a large Take a call button and a list of calls"> <img src="docs/screenshots/ringing.png" width="24%" alt="Incoming practice call with Decline and Answer"> <img src="docs/screenshots/call.png" width="24%" alt="During a call: the caller's words in large text and three replies"> <img src="docs/screenshots/result.png" width="24%" alt="Result with a score and a sentence to say next time">
+<img src="docs/screenshots/home.png" width="24%" alt="Home screen with a large Take a call button and a card for each call"> <img src="docs/screenshots/ringing.png" width="24%" alt="Incoming practice call with Decline and Answer"> <img src="docs/screenshots/call.png" width="24%" alt="During a call: the caller's words in large text and three replies"> <img src="docs/screenshots/result.png" width="24%" alt="Result with a score and a sentence to say next time">
 
 <br><br>
 <img src="docs/screenshots/desktop.png" width="98%" alt="On a computer: the caller and Hang up on the left, captions and replies on the right">
@@ -48,24 +48,14 @@ The research behind them is in [docs/SCENARIOS.md](docs/SCENARIOS.md).
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Take a call] --> B[Ringing]
-  B -->|Decline| R[Result]
-  B -->|Answer| C[Caller speaks]
-  C --> D{Your reply}
-  D -->|Hang up| R
-  D -->|Choose or type| F[Kind feedback]
-  F -->|Next turn| C
-  F -->|Call ends| R
-```
+<img src="docs/how-it-works.svg" width="100%" alt="Take a call. It rings: decline to go to the result, or answer. The caller speaks, you choose or type a reply and get feedback, then the next turn begins. Hanging up, or the end of the call, leads to the result and score.">
 
 | Part | Used for |
 | --- | --- |
 | **React and Vite** | The app |
 | **[Sarvam AI](https://www.sarvam.ai/)** (Bulbul v3 text-to-speech) | Natural caller voices in English, Hindi and Kannada. They are made once and saved as MP3s, so scripted calls need no Sarvam key. The live AI call also uses Sarvam to hear the user (Saaras v4) and to speak |
 | **[Google Gemini](https://ai.google.dev/)** | Names the kind of an optional typed reply (refuse, question, vague, agree or share). The score itself is worked out by code |
-| **One Vercel function** (`api/chat.js`) | Keeps the Gemini key off the browser |
+| **Vercel functions** (`api/`) | Keep the Gemini and Sarvam keys off the browser |
 
 If a line has no saved recording yet, the device's own voice reads it. If there is no voice or no AI, captions and buttons still work.
 
@@ -76,7 +66,8 @@ If a line has no saved recording yet, the device's own voice reads it. If there 
 - No real calls, payments, installs or links. Organisations and numbers are made up.
 - The app never asks for a real OTP, PIN, Aadhaar, bank or card number.
 - The optional guest name stays in memory. It is never saved, spoken aloud or sent.
-- Typed replies go to Google's Gemini. The guest name and long numbers are removed on the device first. Even so, don't type real details.
+- In the live AI call, your voice goes to Sarvam to become text. The app asks before using the microphone and does not keep recordings.
+- Typed and spoken replies go to Google's Gemini as text. The guest name and long numbers are removed from that text first. Even so, don't say or type real details.
 - Only the chosen language and the last score of each call are remembered, on the device. Replies are never saved.
 
 > **Lost money or shared details in India?** Call **1930** and your bank straight away.
@@ -112,11 +103,11 @@ Never commit `.env`.
 | `npm run voices` | Lists missing recordings and their character count. Sends nothing |
 | `npm run voices -- --yes` | Makes the missing recordings with Sarvam (needs `SARVAM_API_KEY`) |
 
-**Deploy:** import the repo in Vercel, then add `GEMINI_API_KEY` and `GEMINI_MODEL`.
+**Deploy:** import the repo in Vercel, then add `GEMINI_API_KEY` and `GEMINI_MODEL`. The live AI call also needs `SARVAM_API_KEY`; without it, the caller uses the device's voice and you reply by typing or buttons.
 
 ## What's next
 
-- [ ] Speak your replies instead of tapping
+- [ ] Spoken AI calls for every scam (the electricity call is first)
 - [ ] A "That's suspicious" button during calls
 - [ ] Genuine calls, so people learn to check rather than fear every call
 - [ ] More scenarios, and passport stamps
