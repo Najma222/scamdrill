@@ -1,9 +1,11 @@
 import {useEffect,useImperativeHandle,useRef,useState} from 'react'
+import {flushSync} from 'react-dom'
 import {review} from '../lib/score.js'
 import {lastScore,saveScore} from '../lib/history.js'
 import {PLAN,caption,redact,spoken} from '../lib/call.js'
 import {speak,stop,unlock} from '../lib/voice.js'
 import {allow,canListen,listen,wake} from '../lib/mic.js'
+import {focusField} from '../lib/viewport.js'
 import Icon from './Icon.jsx'
 import Result from './Result.jsx'
 import {Timer} from './CallDrill.jsx'
@@ -76,9 +78,10 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
     g.job=null; setHearing(false); setVoice(0)
     if(got.why==='mic'){ g.mic=false; setMic(false); return setNote(v.noMic) }
     if(got.why) return missed(run)
-    setTurn('thinking')
+    setTurn('thinking'); g.reading=run
     const out=await request('/api/listen',{audio:got.audio,lang})
     if(run!==g.run) return
+    g.reading=null
     await held()
     if(run!==g.run) return
     if(!out){ g.mic=false; setMic(false); setTurn('yours'); return setNote(v.noListen) }
@@ -114,8 +117,9 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
   }
   function finish(pick){ fresh(); g.picks=[...g.picks,{...pick,turn:plan[g.step]}]; setPicks(g.picks); saveScore(saveId,review(call,g.picks).score); setPhase('end') }
 
-  const ring=()=>{ fresh(); Object.assign(g,{step:0,lines:[],said:[],picks:[],misses:0}); setPicks([]); setHeard(null); setNote(''); setText(''); setLine(null); setStep(0); setBefore(lastScore(saveId)); setPhase('ring') }
+  const ring=()=>{ fresh(); Object.assign(g,{step:0,lines:[],said:[],picks:[],misses:0}); setPicks([]); setHeard(null); setNote(''); setText(''); setLine(null); setStep(0); setTyping(false); setAsking(false); setBefore(lastScore(saveId)); setPhase('ring') }
   async function begin(withMic){
+    g.types=!withMic
     if(!withMic){ g.mic=false; setMic(false); g.wants=false; return ring() }
     if(!canListen()){ g.mic=false; setMic(false); ring(); return setNote(v.noMic) }
     wake(); setAsking(true)
@@ -124,14 +128,17 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
     if(g.gone || run!==g.run) return
     setAsking(false); g.mic=g.wants=ok; setMic(ok); ring(); if(!ok) setNote(v.noMic)
   }
-  const answer=()=>{ unlock(); if(g.wants){ wake(); g.mic=true; setMic(true) } fresh(); setSince(Date.now()); setPhase('talk'); callerSays(0,scripted(0)) }
+  const answer=()=>{ unlock(); if(g.wants){ wake(); g.mic=true; setMic(true) } fresh()
+    flushSync(()=>{ setSince(Date.now()); setPhase('talk'); if(g.types) setTyping(true); callerSays(0,scripted(0)) })
+    if(g.types) focusField(input.current) }
   async function useMic(){ // inside a tap
     if(!canListen()) return setNote(v.noMic)
     fresh(); wake(); g.mic=g.wants=true; g.misses=0; setMic(true); setTyping(false); setNote(''); setTurn('yours'); hear()
   }
   // Typing turns the microphone off until the speak button is used again.
-  const openTyping=()=>{ if(!typing && g.mic){ dropMic(); g.mic=false; setMic(false) } setTyping(!typing) }
-  useEffect(()=>{ if(typing) input.current?.focus() },[typing])
+  // The box is drawn and focused before the tap ends, or phones do not open the keyboard.
+  const micOff=()=>{ if(g.reading===g.run){ fresh(); setTurn('yours') } g.reading=null; dropMic(); g.mic=false; setMic(false) }
+  const openTyping=()=>{ flushSync(()=>{ micOff(); setTyping(true) }); focusField(input.current) }
   const again=()=>{ if(turn==='thinking') return; g.run++; stop(); play() }
   const send=e=>{ e.preventDefault(); if(turn==='thinking') return
     if(!text.trim()){ setEmpty(true); input.current.focus(); return }
@@ -153,7 +160,8 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
   const first=useRef(true)
   useEffect(()=>{ if(first.current){ first.current=false; return }
     window.scrollTo(0,0); document.querySelector('.talk')?.scrollTo(0,0)
-    ;[...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true}) },[phase,step])
+    if(document.activeElement!==input.current || !input.current) // someone typing keeps the box and the keyboard
+      [...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true}) },[phase,step])
 
   if(phase==='setup') return <section className="pad sheet">
     <h1 tabIndex="-1" data-focus>{v.title}</h1>
@@ -187,21 +195,21 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
       <section className="pad said">
         <p className={'turn-now '+turn} role="status"><Icon name={speaking?'sound':busy?'wait':hearing?'mic':'type'}/>{speaking ? v.speaking : busy ? v.thinking : hearing ? v.speakNow : v.yours}</p>
         {heard?.step<step && said}
-        {line && <p className={heard?.step===step ? 'caption past' : 'caption'} tabIndex="-1" data-focus><span className="who">{c.caller}</span>{line.show}</p>}
+        {line && <p className={heard?.step===step ? 'caption past' : 'caption'} tabIndex="-1" data-focus aria-live={typing?'polite':undefined}><span className="who">{c.caller}</span>{line.show}</p>}
         {heard?.step===step && said}
         {unheard && <div className="unheard"><button onClick={()=>{ unlock(); again() }}><Icon name="sound"/>{c.tapHear}</button><p>{c.unheard[unheard]}</p></div>}
         {level==='easy' && <p className="clue"><Icon name="eye"/><span><b>{c.clue}:</b> {stage.sign[lang]}</span></p>}</section>
       <section className="block turn">
         {note && <p role="alert" className="off">{note}</p>}
-        {typing && <form id="type-reply" onSubmit={send} noValidate>
-          <label htmlFor="reply">{c.you}</label><p id="reply-hint" className="hint">{u.typeHint}</p>
-          {empty && <p id="reply-error" className="error" role="alert"><Icon name="alert"/>{u.typeEmpty}</p>}
-          <div className="reply-row"><input id="reply" ref={input} value={text} maxLength={200} autoComplete="off" readOnly={busy} aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{setText(e.target.value);setEmpty(false)}}/>
-            <button className="invert" aria-disabled={busy} onMouseDown={e=>e.preventDefault()}>{busy?u.wait:u.send}</button></div></form>}
         <h2>{v.orChoose}</h2>
         {line?.replies.map((x,i)=><button className="choice" key={x.kind} disabled={busy} onClick={()=>reply(x.text,x.kind)}><span className="num" aria-hidden="true">{i+1}</span><span>{x.text}</span></button>)}
         <p className="keys">{c.keys}</p></section>
       <div className="block ways-bar">
+        {typing && <form id="type-reply" onSubmit={send} noValidate>
+          <label htmlFor="reply">{c.you}</label><p id="reply-hint" className="hint">{u.typeHint}</p>
+          {empty && <p id="reply-error" className="error" role="alert"><Icon name="alert"/>{u.typeEmpty}</p>}
+          <div className="reply-row"><input id="reply" type="text" ref={input} value={text} maxLength={200} autoComplete="off" enterKeyHint="send" aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{if(g.mic) micOff();setText(e.target.value);setEmpty(false)}}/>
+            <button className="invert" aria-disabled={busy} onMouseDown={e=>e.preventDefault()}>{busy?u.wait:u.send}</button></div></form>}
         {hearing && <span className="meter" aria-hidden="true"><span style={{transform:`scaleX(${Math.max(.04,voice)})`}}/></span>}
         <div className="ways">{hearing ? <button className="invert" onClick={()=>g.job?.stop()}><Icon name="check"/>{v.done}</button>
           : <button className="invert speak" disabled={turn!=='yours'} onClick={useMic}><Icon name="mic"/>{v.speak}</button>}
