@@ -66,7 +66,7 @@ If a line has no saved recording yet, the device's own voice reads it. If there 
 - No real calls, payments, installs or links. Organisations and numbers are made up.
 - The app never asks for a real OTP, PIN, Aadhaar, bank or card number.
 - The optional guest name stays in memory. It is never saved, spoken aloud or sent.
-- In the live AI call, your voice goes to Sarvam to become text. The app asks before using the microphone and does not keep recordings.
+- In the live AI call, your voice goes to Sarvam to become text. The app asks before using the microphone and does not keep recordings. To count AI calls, it stores a scrambled form of your internet address for up to 2 days.
 - Typed and spoken replies go to Google's Gemini as text. The guest name and long numbers are removed from that text first. Even so, don't say or type real details.
 - Only the chosen language and the last score of each call are remembered, on the device. Replies are never saved.
 
@@ -104,6 +104,8 @@ Never commit `.env`.
 | `npm run voices -- --yes` | Makes the missing recordings with Sarvam (needs `SARVAM_API_KEY`) |
 
 **Deploy:** import the repo in Vercel, then add `GEMINI_API_KEY` and `GEMINI_MODEL`. The live AI call also needs `SARVAM_API_KEY`; without it, the caller uses the device's voice and you reply by typing or buttons.
+
+**Daily limit for AI calls:** 20 a day for the whole site and 3 per visitor, to protect the voice credit. The count needs a free Redis store: in Vercel, add **Upstash Redis** to the project (it sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`), then redeploy. Without the store, AI calls stay off and scripted calls still work.
 
 ## What's next
 

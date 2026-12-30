@@ -5,6 +5,7 @@ import parts from '../src/data/parts.json' with { type: 'json' }
 import {PLAN,redact,resolveCalls,spoken} from '../src/lib/call.js'
 import {ask} from './_gemini.js'
 import {sign,tooMany} from './_guard.js'
+import {refuse} from './_limit.js'
 
 const calls=resolveCalls(raw,parts)
 const INTENTS=['refuse','question','vague','agree','share','hang_up','unclear']
@@ -20,9 +21,11 @@ const mask=t=>t.trim().replace(/\d{4,}/g,d=>'XXXX'+d.slice(-3)).replace(/\+?\d(?
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).end()
   if(tooMany(req,'live',60)) return res.status(429).end()
-  const {callId,step,history,text,lang,level}=req.body||{}
+  const {callId,step,history,text,lang,level,pass}=req.body||{}
   const call=calls.find(c=>c.id===callId), plan=PLAN[callId], language={en:'simple Indian English',hi:'simple everyday Hindi in Devanagari script',kn:'simple everyday Kannada in Kannada script'}[lang]
   if(!call || !plan || !language || !Number.isInteger(step) || !plan[step] || typeof text!=='string' || !text.trim() || !Array.isArray(history) || history.length>plan.length) return res.status(400).end()
+  const no=await refuse(pass,'live')
+  if(no) return res.status(no).end()
   const now=call.turns[plan[step]], next=call.turns[plan[step+1]]||now, clean=(t,n)=>redact(String(t??'').slice(0,n),'')
   const example=t=>`"${spoken(t.lines.find(l=>!l.level),'en',call)}"`
   const system=`You play the fictional caller in ScamDrill, a clearly labelled practice app that teaches older people to handle scam calls. You are Vinod, who claims to be a line officer at the made-up company "Sunrise Power".

@@ -20,11 +20,11 @@ const mix=a=>a.map(x=>[Math.random(),x]).sort((x,y)=>x[0]-y[0]).map(x=>x[1])
 
 // A back-and-forth call. The app decides the stage, the score and the end; AI writes the caller's words.
 // phase: setup -> ring -> talk -> end. In talk, turn is: thinking, speaking or yours.
-export default function LiveCall({call,lang,u,name,onAnother,control}){
+export default function LiveCall({call,lang,u,name,onAnother,onScripted,control}){
   const c=u.call, v=u.live, plan=PLAN[call.id], guest=name.trim(), saveId=call.id+'-live'
   const [phase,setPhase]=useState('setup'), [level,setLevel]=useState(call.level), [turn,setTurn]=useState('thinking')
   const [step,setStep]=useState(0), [line,setLine]=useState(null), [picks,setPicks]=useState([]), [before,setBefore]=useState(null)
-  const [mic,setMic]=useState(false), [hearing,setHearing]=useState(false), [voice,setVoice]=useState(0), [asking,setAsking]=useState(false)
+  const [mic,setMic]=useState(false), [hearing,setHearing]=useState(false), [voice,setVoice]=useState(0), [asking,setAsking]=useState(false), [blocked,setBlocked]=useState('')
   const [heard,setHeard]=useState(null), [note,setNote]=useState(''), [text,setText]=useState(''), [empty,setEmpty]=useState(false), [typing,setTyping]=useState(false)
   const [sound,setSound]=useState(true), [unheard,setUnheard]=useState(''), [since,setSince]=useState(0)
   // The call in progress. `run` changes whenever something newer replaces what is under way, so late answers are ignored.
@@ -53,7 +53,7 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
   async function callerSays(n,l){
     const run=g.run
     g.step=n; g.lines[n]=l; g.audio=null; setStep(n); setLine(l); setTurn('thinking'); setUnheard('')
-    if(g.sound){ const out=await request('/api/say',{lang,...l.voice}); if(run!==g.run) return; if(out?.audio) g.audio='data:audio/mpeg;base64,'+out.audio }
+    if(g.sound){ const out=await request('/api/say',{lang,pass:g.pass,...l.voice}); if(run!==g.run) return; if(out?.audio) g.audio='data:audio/mpeg;base64,'+out.audio }
     await held()
     if(run===g.run) play()
   }
@@ -79,7 +79,7 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
     if(got.why==='mic'){ g.mic=false; setMic(false); return setNote(v.noMic) }
     if(got.why) return missed(run)
     setTurn('thinking'); g.reading=run
-    const out=await request('/api/listen',{audio:got.audio,lang})
+    const out=await request('/api/listen',{audio:got.audio,lang,pass:g.pass})
     if(run!==g.run) return
     g.reading=null
     await held()
@@ -98,7 +98,7 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
     const run=fresh(), n=g.step, t=call.turns[plan[n]], trap=t.stage==='trap', last=n===plan.length-1
     setHeard({words,step:n}); setNote(''); setText(''); setEmpty(false); setTurn('thinking')
     const ends=known && (last || (trap && known==='agree'))
-    const out=ends ? null : await request('/api/live',{callId:call.id,step:n,lang,level,text:redact(words,guest),
+    const out=ends ? null : await request('/api/live',{pass:g.pass,callId:call.id,step:n,lang,level,text:redact(words,guest),
       history:g.lines.slice(0,n+1).map((l,i)=>({caller:l.plain,user:i<n ? redact(g.said[i]||'',guest) : undefined}))})
     if(run!==g.run) return
     await held()
@@ -117,18 +117,42 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
   }
   function finish(pick){ fresh(); g.picks=[...g.picks,{...pick,turn:plan[g.step]}]; setPicks(g.picks); saveScore(saveId,review(call,g.picks).score); setPhase('end') }
 
-  const ring=()=>{ fresh(); Object.assign(g,{step:0,lines:[],said:[],picks:[],misses:0}); setPicks([]); setHeard(null); setNote(''); setText(''); setLine(null); setStep(0); setTyping(false); setAsking(false); setBefore(lastScore(saveId)); setPhase('ring') }
+  const ring=()=>{ fresh(); Object.assign(g,{step:0,lines:[],said:[],picks:[],misses:0}); setPicks([]); setHeard(null); setNote(''); setText(''); setLine(null); setStep(0); setTyping(false); setBefore(lastScore(saveId)); setPhase('ring') }
+  // Each call is counted by our server, which allows a few a day. A pass that was never answered is used for the next ring.
+  async function book(){
+    if(g.pass && !g.used && Date.now()-g.booked<1200000) return ''
+    const t=setTimeout(()=>own.abort(),LIMIT), own=new AbortController()
+    let got=null
+    try{ const r=await fetch('/api/start',{method:'POST',signal:own.signal}); got=await r.json() }catch{ /* told below */ }
+    clearTimeout(t)
+    if(got?.pass){ Object.assign(g,{pass:got.pass,used:false,booked:Date.now()}); return '' }
+    return ['site','you'].includes(got?.why) ? got.why : 'down'
+  }
+  async function retry(){
+    if(g.asking) return
+    g.asking=true; const run=g.run, why=await book(); g.asking=false
+    if(g.gone || run!==g.run) return
+    if(why){ setBlocked(why); setPhase('setup') } else ring()
+  }
   async function begin(withMic){
+    if(g.asking) return
+    g.asking=true; setAsking(withMic?'mic':'type')
+    try{ await start(withMic) }finally{ g.asking=false; if(!g.gone) setAsking(false) }
+  }
+  async function start(withMic){
     g.types=!withMic
+    if(withMic && canListen()) wake() // needs the tap, so before any waiting
+    const from=g.run, why=await book()
+    if(g.gone || from!==g.run) return
+    if(why) return setBlocked(why)
     if(!withMic){ g.mic=false; setMic(false); g.wants=false; return ring() }
     if(!canListen()){ g.mic=false; setMic(false); ring(); return setNote(v.noMic) }
-    wake(); setAsking(true)
     let ok=true; const run=g.run
     try{ await allow() }catch{ ok=false }
     if(g.gone || run!==g.run) return
-    setAsking(false); g.mic=g.wants=ok; setMic(ok); ring(); if(!ok) setNote(v.noMic)
+    g.mic=g.wants=ok; setMic(ok); ring(); if(!ok) setNote(v.noMic)
   }
-  const answer=()=>{ unlock(); if(g.wants){ wake(); g.mic=true; setMic(true) } fresh()
+  const answer=()=>{ unlock(); g.used=true; if(g.wants){ wake(); g.mic=true; setMic(true) } fresh()
     flushSync(()=>{ setSince(Date.now()); setPhase('talk'); if(g.types) setTyping(true); callerSays(0,scripted(0)) })
     if(g.types) focusField(input.current) }
   async function useMic(){ // inside a tap
@@ -161,7 +185,13 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
   useEffect(()=>{ if(first.current){ first.current=false; return }
     window.scrollTo(0,0); document.querySelector('.talk')?.scrollTo(0,0)
     if(document.activeElement!==input.current || !input.current) // someone typing keeps the box and the keyboard
-      [...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true}) },[phase,step])
+      [...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true}) },[phase,step,blocked])
+
+  if(phase==='setup' && blocked) return <section className="pad sheet">
+    <h1 tabIndex="-1" data-focus>{v.blocked[blocked][0]}</h1>
+    <p>{v.blocked[blocked][1]}</p>
+    <div className="actions"><button className="primary big" onClick={onScripted}><Icon name="phone"/>{v.scripted}</button></div>
+  </section>
 
   if(phase==='setup') return <section className="pad sheet">
     <h1 tabIndex="-1" data-focus>{v.title}</h1>
@@ -169,8 +199,8 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
       <p className="warn"><Icon name="alert"/><span>{v.warn}</span></p><p className="hint">{v.privacy}</p></div>
     <fieldset><legend>{c.level}</legend>{['easy','medium','tricky'].map(l=><label key={l} className={level===l?'option on':'option'}>
       <input type="radio" name="level" checked={level===l} onChange={()=>setLevel(l)}/><span><b>{c.levels[l][0]}</b><span>{c.levels[l][1]}</span></span></label>)}</fieldset>
-    <div className="actions"><button className="primary big" aria-disabled={asking} onClick={()=>{ if(!asking) begin(true) }}><Icon name="mic"/>{asking ? v.asking : v.allow}</button>
-      <button onClick={()=>begin(false)}><Icon name="type"/>{v.typeInstead}</button></div>
+    <div className="actions"><button className="primary big" aria-disabled={!!asking} onClick={()=>begin(true)}><Icon name="mic"/>{asking==='mic' ? v.asking : v.allow}</button>
+      <button aria-disabled={!!asking} onClick={()=>begin(false)}><Icon name="type"/>{v.typeInstead}</button></div>
   </section>
 
   if(phase==='ring') return <section className="block ringing">
@@ -181,7 +211,7 @@ export default function LiveCall({call,lang,u,name,onAnother,control}){
       <button className="invert" onClick={answer}><Icon name="phone"/>{c.answer}</button></div>
   </section>
 
-  if(phase==='end') return <Result call={call} lang={lang} u={u} picks={picks} before={before} onRetry={ring} onAnother={onAnother} says={t=>g.lines[plan.indexOf(t)].show}/>
+  if(phase==='end') return <Result call={call} lang={lang} u={u} picks={picks} before={before} onRetry={retry} onAnother={onAnother} says={t=>g.lines[plan.indexOf(t)].show}/>
 
   const said=heard && <p className="mine"><span>{c.you}</span>{heard.words}</p>
   const speaking=turn==='speaking', busy=turn==='thinking'

@@ -20,7 +20,9 @@ Setup (warning, privacy note, level) -> microphone permission, or type -> ringin
 - Listening ends after 1.8 seconds of silence, 9 seconds without speech, or 20 seconds. Not heard or unclear: ask once more, then buttons or typing. Never scored.
 - AI slower than 6 seconds: the caller uses a script line. Voice failing: the phone's voice, then "Tap to hear".
 - Names, and numbers in digits or words, are removed before Gemini. Recordings and words are never saved or logged.
-- Server functions: api/live.js, api/listen.js, api/say.js. Requests per visitor are limited, and only lines our server wrote can be spoken.
+- Server functions: api/start.js, api/live.js, api/listen.js, api/say.js. Only lines our server wrote can be spoken.
+- Daily limit (api/_limit.js): 20 AI calls a day for the whole site and 3 per visitor, by the date in India. api/start.js counts the call and gives a pass; the other three refuse without one. One call can use at most 20 AI answers, 10 spoken lines (1800 letters) and 16 recordings (240 seconds).
+- The counts are kept in Upstash Redis. If the store is missing or down, nothing paid runs; scripted calls still work. Visitors are told apart by a scrambled form of their internet address, deleted within 2 days, so people sharing a connection share the 3 calls.
 
 ## Rules
 - Guest only: no login or accounts. Every practice starts fresh.
@@ -54,7 +56,7 @@ Setup (warning, privacy note, level) -> microphone permission, or type -> ringin
 - A first-time user finishes without help.
 
 ## Not building
-Real calls or SMS, accounts, database, scam detection.
+Real calls or SMS, accounts, user database, scam detection.
 
 ## Credits
 Illustrations: unDraw (undraw.co).

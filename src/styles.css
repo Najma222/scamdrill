@@ -413,7 +413,7 @@ html.keyboard .app:has(.stage) header .banner{position:static;padding:4px;width:
 .keyboard main:has(.stage),.keyboard .stage{min-height:0}
 .keyboard .talk{overflow-y:auto;justify-content:flex-start}
 /* The typing box sits in the bar above Hang up; only the box and Send stay while typing */
-.keyboard .ways,.keyboard .ways-bar .meter{display:none}.keyboard .ways-bar .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.keyboard .ways-bar form{margin:0}.keyboard .ways-bar .reply-row{margin-top:4px}.stage .ways-bar label{margin:0}
+.keyboard .ways,.keyboard .ways-bar .meter,.keyboard .live-call .said>.mine:has(+.caption){display:none}.keyboard .ways-bar .hint{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.keyboard .ways-bar form{margin:0}.keyboard .ways-bar .reply-row{margin-top:4px}.stage .ways-bar label{margin:0}
 @media (min-width:560px) and (max-height:520px){.keyboard .panel{display:none}.keyboard .stage{background:none}.keyboard .turn-now,.keyboard .ways-bar label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.keyboard .stage .said{padding-block:6px}.keyboard .stage .ways-bar{padding-block:4px 8px}}
 
 @media (prefers-reduced-motion:reduce){.card:not(:disabled):hover,.card:active{transform:none}*,*::before,*::after{animation:none!important;transition:none!important}}

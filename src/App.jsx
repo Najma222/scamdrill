@@ -42,7 +42,7 @@ export default function App(){
     if(!mounted.current){ mounted.current=true; return }
     window.scrollTo(0,0)
     ;[...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true})
-  },[screen])
+  },[screen,live])
 
   // Shortcuts. They only repeat what visible buttons do.
   useEffect(()=>{
@@ -103,7 +103,7 @@ export default function App(){
           <button onClick={()=>start(false)}>{u.live.buttons}</button></div>
           : <button className="primary big" onClick={()=>start(false)}>{u.start}</button>}</section>}
 
-      {screen==='call' && live && <LiveCall control={drill} call={call} lang={lang} u={u} name={guest} onAnother={takeCall}/>}
+      {screen==='call' && live && <LiveCall control={drill} call={call} lang={lang} u={u} name={guest} onAnother={takeCall} onScripted={()=>setLive(false)}/>}
       {screen==='call' && !live && <CallDrill control={drill} call={call} lang={lang} u={u} name={guest} setName={setGuest} onAnother={takeCall}/>}
     </main>
     <dialog ref={dialog} onClose={()=>{resume();drill.current?.release?.()}} aria-labelledby="leave-title" aria-describedby="leave-text">
