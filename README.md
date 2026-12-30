@@ -73,7 +73,7 @@ If a line has no saved recording yet, the device's own voice reads it. If there 
 
 ## Accessibility
 
-Large text, tap targets of at least 56px, visible focus, full keyboard use, no time limits, and no movement when reduced motion is on. Shortcuts: `1` `2` `3` to reply, `R` to replay, `Esc` to go back. Leaving a call always asks first.
+Large text, tap targets of at least 56px, visible focus, full keyboard use, no time limits, and no movement when reduced motion is on. Shortcuts: `1` `2` `3` to reply, `R` to replay, `S` for suspicious, `Esc` to go back. Leaving a call always asks first.
 
 ## Run it
 
@@ -107,7 +107,7 @@ Never commit `.env`.
 ## What's next
 
 - [ ] Speak your replies instead of tapping
-- [ ] A "That's suspicious" button during calls
+- [x] A "That's suspicious" button during calls
 - [ ] Genuine calls, so people learn to check rather than fear every call
 - [ ] More scenarios, and passport stamps
 

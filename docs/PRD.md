@@ -17,6 +17,7 @@ Language (first visit) -> home -> "This is practice" -> guest name and level -> 
 - Guest only: no login or accounts. Every practice starts fresh.
 - Calls are longer, natural conversations. The caller opens by name (an optional guest nickname, kept in memory and shown only in captions; never saved, spoken in audio or sent) ("Hello, is this ...?") because real scammers often know it.
 - Score, always worked out by code (src/lib/score.js): refuse or check 100, question 70, vague 45, agree 15, share, pay or install 0. Stage weights: greeting 5, familiarity 10, hook 15, pressure 25, trap 45; turns in one stage are averaged. Stages never reached count as 100, so hanging up early is rewarded. Decline scores 100. Falling for the trap: at most 40. Genuine calls use a table where asking and checking both score 100. AI only names the kind of a typed reply; unclear replies are never scored.
+- "That's suspicious" marks the caller's line (tap again to undo). The result says how many tricks were marked and which were missed. It never changes the score, and marks are not saved.
 - The result shows up to four bars (only what the call tested), the costliest reply, the best move and the change since the last try.
 - "Practice only" on every screen. Fictional names. No real data collected. Only the chosen language and the last score of each call are remembered, on the device.
 - The API key stays in the serverless function.

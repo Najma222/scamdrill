@@ -21,6 +21,7 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
   const [phase,setPhase]=useState('name'), [level,setLevel]=useState(call.level), [run,setRun]=useState(null)
   const [picks,setPicks]=useState([]), [feedback,setFeedback]=useState(false), [since,setSince]=useState(0)
   const [speaking,setSpeaking]=useState(false), [unheard,setUnheard]=useState('') // why the line could not be played
+  const [marked,setMarked]=useState([]) // turns the user called suspicious; never part of the score
   const [before,setBefore]=useState(null) // score of the last try of this call
   const [sound,setSound]=useState(true), [badName,setBadName]=useState(false)
   const [text,setText]=useState(''), [busy,setBusy]=useState(false), [off,setOff]=useState(''), [empty,setEmpty]=useState(false)
@@ -36,7 +37,7 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
   const cancel=()=>{request.current?.abort();request.current=null;setBusy(false)}
   const clear=()=>{cancel();setText('');setEmpty(false)}
 
-  const ring=()=>{stop();clear();setOff('');setPicks([]);setFeedback(false);setBefore(lastScore(call.id));setRun(makeRun(call,level,run));setPhase('ring')}
+  const ring=()=>{stop();clear();setOff('');setPicks([]);setMarked([]);setFeedback(false);setBefore(lastScore(call.id));setRun(makeRun(call,level,run));setPhase('ring')}
   const toRing=e=>{ e?.preventDefault()
     if(guest && !/^[\p{L}\p{M}\s.'’\u200c\u200d-]+$/u.test(guest)){ setBadName(true); nameInput.current.focus(); return }
     ring() }
@@ -44,6 +45,7 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
   const add=p=>{stop();clear();setPicks([...picks,p])}
   const choose=(choice,ai,typed)=>{ const kind=choice.trap ? 'share' : ai?.kind || kindOf(turn.stage,choice.type)
     add({...choice,points:{vague:1,share:0}[kind] ?? choice.points,kind,turn:id,ai,typed});setFeedback(true)}
+  const mark=()=>setMarked(marked.includes(id) ? marked.filter(t=>t!==id) : [...marked,id])
   const quit=type=>{add({type,points:2,turn:id,to:null,after:feedback});setFeedback(false);setPhase('end')}
   const go=()=>{ stop(); setFeedback(false); if(last.to){ if(sound) say(last.to) } else setPhase('end') }
 
@@ -63,6 +65,7 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
     canUndo:()=>picks.length>0 && !busy,
     key:k=>{ if(phase!=='talk') return
       if(k==='r') say()
+      else if(k==='s' && !feedback) mark()
       else if(!feedback && !busy && ['1','2','3'].includes(k)) choose(run[id].order[k-1]) }}))
   useEffect(()=>()=>{request.current?.abort();stop()},[])
   useEffect(()=>{ if(phase==='end') saveScore(call.id,review(call,picks).score) },[phase,picks,call])
@@ -119,6 +122,8 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
     const trapped=picks.find(p=>p.trap), how=trapped?'trapped':last.type==='decline'?'decline':last.type==='hangup'?'hangup':'finished'
     const met=how==='decline' ? [] : [...new Set(picks.map(p=>p.turn))]
     const trapTurn=met.find(t=>call.turns[t].stage==='trap'), {score:points,bars,worst,best}=review(call,picks)
+    // A greeting alone is not a trick.
+    const tricks=met.filter(t=>call.turns[t].stage!=='opening'), caught=tricks.filter(t=>marked.includes(t))
     const quote=t=><blockquote>{caption(call.turns[t].lines[run[t].line],lang,call,guest)}</blockquote>
     const mine=(p,label)=>{ const m=moods[p.points]; return <p className={'reply '+m}><Icon name={moodIcon[m]}/><span><b>{label}:</b> {p.type==='decline' ? c.declined : p.type==='hangup' ? c.hungup : p.typed || p.text[lang]}</span></p> }
     const change=before===null ? null : points-before, fill=(t,n)=>t.replace('{n}',n).replace('{p}',before)
@@ -133,6 +138,7 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
         <h2>{c.barsTitle}</h2>
         <ul className="bars-list">{bars.map(([k,n])=><li key={k} className={n>=70?'safe':n>=40?'unsure':'risky'}><span>{c.bars[k]}</span><b>{n}%</b>
           <span className="track" aria-hidden="true"><span style={{width:n+'%'}}/></span></li>)}</ul>
+        {tricks.length>0 && <><h2>{c.spotTitle}</h2><p className="spotted"><b>{c.spotCount.replace('{n}',caught.length).replace('{m}',tricks.length)}</b> {c.spot[caught.length===tricks.length ? 'all' : caught.length ? 'some' : 'none']}</p></>}
         {worst && <div className="moment"><h2>{c.worst}</h2>{quote(worst.turn)}{mine(worst,c.you)}
           <p><b>{c.instead}</b> {call.turns[worst.turn].choices.find(x=>x.type==='check').text[lang]}</p></div>}
         {best && <div className="moment"><h2>{c.best}</h2>{best.type!=='decline' && quote(best.turn)}{mine(best,c.you)}</div>}
@@ -142,7 +148,8 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
           <ol className="timeline">{met.map((t,i)=>{ const {tactic,sign}=call.turns[t], first=met.findIndex(m=>call.turns[m].sign[lang]===sign[lang])===i, replies=picks.filter(p=>p.turn===t)
             return <li key={t}><h3>{c.tactics[tactic]}</h3>{quote(t)}
               {first && <p>{sign[lang]}</p>}
-              {replies.map((p,k)=><Fragment key={k}>{mine(p,c.moods[moods[p.points]])}</Fragment>)}</li> })}</ol></>}
+              {tricks.includes(t) && <p className={caught.includes(t)?'seen safe':'seen'}><Icon name={caught.includes(t)?'check':'eye'}/><span>{caught.includes(t) ? c.caught : c.missed}</span></p>}
+            {replies.map((p,k)=><Fragment key={k}>{mine(p,c.moods[moods[p.points]])}</Fragment>)}</li> })}</ol></>}
         <p className="help">{u.help}</p></section>
     </div>
   }
@@ -155,7 +162,8 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
         <button onClick={()=>{ if(sound) quiet(); setSound(!sound) }}><Icon name={sound?'mute':'sound'}/>{sound?c.soundOff:c.soundOn}</button></div>
       {(!feedback || last.to) && <div className="hang"><button className="red" onClick={()=>quit('hangup')}><Icon name="hangup"/>{c.hangup}</button></div>}</section>
     <div className="talk">
-      <section className="pad said"><p className={speaking?'status live':'status'}>{speaking && <span className="bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>}{speaking?c.speaking:c.caller}</p>
+      <section className="pad said"><div className="status-row"><p className={speaking?'status live':'status'}>{speaking && <span className="bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>}{speaking ? <><span className="long">{c.speaking}</span><span className="short" aria-hidden="true">{c.caller}</span></> : c.caller}</p>
+          {!feedback && <button className="mark" aria-pressed={marked.includes(id)} onClick={mark}><Icon name={marked.includes(id)?'check':'alert'}/>{c.mark}</button>}</div>
         <p className={feedback?'caption past':'caption'} tabIndex="-1" data-focus>{caption(line,lang,call,guest)}</p>
         {!feedback && !!unheard && <div className="unheard" role="status"><button onClick={()=>say()}><Icon name="sound"/>{c.tapHear}</button><p>{c.unheard[unheard]}</p></div>}
         {!feedback && level==='easy' && <p className="clue"><Icon name="eye"/><span><b>{c.clue}:</b> {turn.sign[lang]}</span></p>}</section>

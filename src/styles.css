@@ -138,6 +138,11 @@ fieldset{min-width:0;margin:32px 0 var(--s1);padding:0;border:0}
 .stage .pad,.stage .block{padding-inline:var(--s2)}
 .said{padding-block:0 12px!important}
 .status{display:flex;align-items:center;gap:12px;min-height:32px;margin:0;color:var(--accent);font-weight:700}
+.status-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px}.status-row .status{gap:10px}.status .short{display:none}
+@media (max-width:559.98px){.status .long{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.status .short{display:inline}.status-row .bars i{width:4px;height:20px}}
+.mark{flex:0 1 auto;width:auto;max-width:100%;min-height:44px;margin:0;padding:4px 14px;gap:8px;font-size:1.0625rem;line-height:1.2}
+.mark[aria-pressed=true]{border-color:var(--good);background:var(--good);color:var(--bg)}
+@media (min-width:900px) and (min-height:521px){.mark{min-height:56px;padding-inline:22px;font-size:1.125rem}}
 .bars{display:flex;align-items:center;gap:5px;height:28px}
 .bars i{width:6px;height:26px;border-radius:4px;background:currentColor;animation:bar .5s ease-in-out infinite alternate}
 .bars i:nth-child(2){animation-duration:.4s}.bars i:nth-child(3){animation-duration:.65s}.bars i:nth-child(4){animation-duration:.45s}
@@ -197,6 +202,7 @@ blockquote::before{content:'“'}blockquote::after{content:'”'}
 .timeline li{position:relative;padding:0 0 var(--s3) 34px}
 .timeline li::before{content:'';position:absolute;left:0;top:7px;width:16px;height:16px;border-radius:50%;background:var(--accent)}
 .timeline li:not(:last-child)::after{content:'';position:absolute;left:7px;top:27px;bottom:-3px;width:2px;background:var(--line)}
+.seen{display:flex;gap:10px;margin:var(--s1) 0 0}.seen .icon{flex:none;margin-top:2px}.seen.safe{color:var(--good);font-weight:650}
 .reply{display:flex;gap:10px}
 .reply.safe .icon,.reply.safe b{color:var(--good)}.reply.risky .icon,.reply.risky b{color:var(--bad)}.reply.unsure .icon,.reply.unsure b{color:var(--accent)}
 .help{margin:var(--s2) 0 var(--s1);padding:var(--s2) 24px;border:2px solid var(--line);border-radius:28px;font-weight:650}
