@@ -14,8 +14,8 @@ Language (first visit) -> home -> intro -> drill step (message, voice, 3 choices
 
 ## Rules
 - Guest only: no login or accounts. Every practice starts fresh.
-- Calls are longer, natural conversations. The caller opens by name ("Hello, is this ...?") because real scammers often know it.
-- Safe 2, unsure 1, risky 0. Score = earned / maximum, calculated by code. In typed replies AI only picks the category.
+- Calls are longer, natural conversations. The caller opens by name (an optional guest nickname, kept in memory and shown only in captions; never saved, spoken in audio or sent) ("Hello, is this ...?") because real scammers often know it.
+- Safe 2, unsure 1, risky 0. Score = earned / maximum, calculated by code. In typed replies AI only picks the category. Longer calls: hanging up or declining without a risky choice scores 100; falling for the trap is capped at 40.
 - "Practice only" on every screen. Fictional names. No real data collected. Only the chosen language is remembered, on the device.
 - The API key stays in the serverless function.
 - Free-tier Gemini inputs may be used by Google: never type personal details.

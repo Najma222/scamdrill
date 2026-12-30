@@ -1,10 +1,12 @@
 import {useEffect,useRef,useState} from 'react'
 import drills from './data/scenarios.json'
+import calls from './data/calls.json'
 import {LANGS,UI} from './data/ui.js'
 import {score} from './lib/score.js'
 import {loadLang,saveLang} from './lib/lang.js'
 import Icon from './components/Icon.jsx'
 import DrillArt from './components/DrillArt.jsx'
+import CallDrill from './components/CallDrill.jsx'
 
 let player
 const stop = () => { player?.pause(); window.speechSynthesis?.cancel() }
@@ -17,7 +19,8 @@ const shuffle = a => [...a].sort(()=>Math.random()-.5)
 export default function App(){
   const [saved]=useState(loadLang)
   const [lang,setLang]=useState(saved||'en'), u=UI[lang]
-  // screen: lang -> home -> intro -> drill (the result is a drill with every step answered)
+  const [guest,setGuest]=useState(''), callRef=useRef(null) // guest name: memory only, never saved or sent
+  // screen: lang -> home -> intro -> call (new format) or drill (first format; the result is a drill with every step answered)
   const [screen,setScreen]=useState(saved?'home':'lang'), [firstRun,setFirstRun]=useState(!saved)
   const [drill,setDrill]=useState(null), [picks,setPicks]=useState([]), [orders,setOrders]=useState([])
   const [text,setText]=useState(''), [ai,setAi]=useState(null), [busy,setBusy]=useState(false), [off,setOff]=useState(false), [empty,setEmpty]=useState(false)
@@ -25,18 +28,20 @@ export default function App(){
 
   const step=screen==='drill' ? drill.steps[picks.length] : null
   const finished=screen==='drill' && !step
-  const canBack=screen==='intro' || screen==='drill' || (screen==='lang' && !firstRun)
+  const canBack=screen==='intro' || screen==='drill' || screen==='call' || (screen==='lang' && !firstRun)
   const hasProgress=!!step && (picks.length>0 || !!ai || !!text.trim())
 
   const clearReply=()=>{request.current?.abort();request.current=null;setBusy(false);setAi(null);setText('');setEmpty(false)}
   const chooseLang=l=>{setLang(l);saveLang(l);setFirstRun(false);setScreen('home')}
   const open=d=>{setDrill(d);setScreen('intro')}
-  const start=()=>{clearReply();setPicks([]);setOff(false);setOrders(drill.steps.map(s=>shuffle(s.choices)));setScreen('drill')}
+  const start=()=>{ if(drill.kind==='call') return setScreen('call')
+    clearReply();setPicks([]);setOff(false);setOrders(drill.steps.map(s=>shuffle(s.choices)));setScreen('drill')}
   const next=p=>{stop();clearReply();setPicks([...picks,p])}
   const goHome=()=>{stop();clearReply();setPicks([]);setDrill(null);setScreen('home')}
-  const home=()=>{ if(hasProgress){ stop(); dialog.current.showModal() } else goHome() }
+  const home=()=>{ if(hasProgress || (screen==='call' && callRef.current.hasProgress())){ stop(); dialog.current.showModal() } else goHome() }
   // One Back for the button, Esc and the phone's own back button.
   function back(){
+    if(screen==='call'){ if(!callRef.current.back()) setScreen('intro'); return }
     stop()
     if(screen==='lang' || screen==='intro') return goHome()
     if(ai || busy){ const typed=text; clearReply(); return setText(typed) }
@@ -80,6 +85,7 @@ export default function App(){
       if(e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       if(dialog.current?.open || e.target.closest?.('input,textarea,select')) return
       if(e.key==='Escape' && canBack) back()
+      else if(screen==='call') callRef.current.key(e.key.toLowerCase())
       else if(step && e.key.toLowerCase()==='r') replay()
       else if(step && !ai && !busy && ['1','2','3'].includes(e.key)){ const c=orders[picks.length][e.key-1]; if(c) next(c) }
     }
@@ -123,14 +129,16 @@ export default function App(){
 
       {screen==='home' && <>
         <div className="hero"><div><h1 tabIndex="-1" data-focus>{u.homeTitle}</h1><p>{u.homeText}</p></div><Icon name="shield"/></div>
-        <ul className="drills">{drills.map(d=><li key={d.id}><button className="drill" onClick={()=>open(d)}>
-          <span className={'tile '+d.id}><DrillArt id={d.id}/></span><span className="about"><b>{d.title[lang]}</b><span>{d.about[lang]}</span><span className="meta">{u.steps(d.steps.length)}</span></span><Icon name="next"/></button></li>)}</ul></>}
+        <ul className="drills">{[...calls,...drills].map(d=><li key={d.id}><button className="drill" onClick={()=>open(d)}>
+          <span className={'tile '+d.id}><DrillArt id={d.id}/></span><span className="about"><b>{d.title[lang]}</b><span>{d.about[lang]}</span><span className="meta">{d.turns ? u.call.length : u.steps(d.steps.length)}</span></span><Icon name="next"/></button></li>)}</ul></>}
 
       {screen==='intro' && <>
         <h1 tabIndex="-1" data-focus>{u.introTitle}</h1>
         <div className="card scene"><div className={'tile '+drill.id}><DrillArt id={drill.id}/></div><p><b>{drill.title[lang]}</b><br/>{drill.about[lang]}</p></div>
         <ul className="points">{u.intro.map(t=><li key={t}><Icon name="check"/><span>{t}</span></li>)}</ul>
         <button className="primary" onClick={start}>{u.start}</button></>}
+
+      {screen==='call' && <CallDrill control={callRef} call={drill} lang={lang} u={u} name={guest} setName={setGuest} speak={speak} stop={stop} onHome={goHome}/>}
 
       {step && <>
         <p className="meta">{u.step(picks.length+1,drill.steps.length)}</p>

@@ -1,4 +1,4 @@
 {"name":"scamdrill","private":true,"type":"module",
-"scripts":{"dev":"vite","voices":"node --env-file=.env scripts/make-voices.js","build":"vite build","preview":"vite preview"},
+"scripts":{"dev":"vite","check:calls":"node scripts/check-calls.js","voices":"node --env-file-if-exists=.env scripts/make-voices.js","build":"vite build","preview":"vite preview"},
 "dependencies":{"react":"18.3.1","react-dom":"18.3.1"},
 "devDependencies":{"vite":"5.4.11","@vitejs/plugin-react":"4.3.4"}}

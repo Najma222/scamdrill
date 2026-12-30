@@ -1,10 +1,19 @@
 import drills from '../src/data/scenarios.json' with { type: 'json' }
+import calls from '../src/data/calls.json' with { type: 'json' }
+
+// Longer calls use named turns with several lines; the first drills use numbered steps.
+function findStep(id,stepId,line){
+  const call=calls.find(c=>c.id===id)
+  if(!call) return drills.find(d=>d.id===id)?.steps[stepId]
+  const turn=Object.hasOwn(call.turns,stepId) && call.turns[stepId], said=turn && turn.lines[line]
+  return said && {scammer:{en:said.en.replaceAll('{name}',call.nobody.en)},redFlag:turn.sign}
+}
 
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).end()
-  const {scenarioId,stepId,userText,lang}=req.body||{}
+  const {scenarioId,stepId,line,userText,lang}=req.body||{}
   const language={hi:'Hindi',kn:'Kannada'}[lang]||'English'
-  const step=drills.find(d=>d.id===scenarioId)?.steps[stepId]
+  const step=findStep(scenarioId,stepId,line)
   if(!step || typeof userText!=='string') return res.status(400).end()
   const safeText=userText.slice(0,200).replace(/\d{4,}/g,'[number]')
   const system=`You play a fictional scammer in a labelled safety drill. Scene: "${step.scammer.en}". Warning sign: "${step.redFlag.en}".

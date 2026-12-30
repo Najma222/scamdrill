@@ -8,7 +8,7 @@ export const UI={
   introTitle:'This is practice',intro:['Nothing here is real. No money can be lost.','Never enter real details.','Choose what you would really do. Take your time.','You can go back and change an answer.'],start:'Start',
   step:(n,all)=>`Step ${n} of ${all}`,choose:'What would you do?',
   leaveTitle:'Stop this practice?',leaveText:'Your answers so far will be cleared.',stay:'Keep practising',leave:'Stop and go home',
-  play:'Play voice',type:'Or type your reply',typeHint:"Your words are sent to Google's AI. Do not type personal details.",typeEmpty:'Write a reply first, or choose a button above.',
+  play:'Play voice',type:'Or type your reply',typeHint:"Your words are sent to Google's AI. Don't type real details.",typeEmpty:'Write a reply first, or choose a button above.',
   send:'Send',wait:'Waiting…',off:'Typed replies are not available now. Please choose a button above.',go:'Continue',score:'Your score',sign:'Warning sign',help:'Lost money or shared details? Call 1930 and your bank.',again:'Try another drill',tip:'Tip'},
  hi:{practice:'सिर्फ़ अभ्यास',
   back:'पीछे',home:'होम',language:'भाषा',selected:'चुनी हुई',
@@ -26,3 +26,218 @@ export const UI={
   leaveTitle:'ಅಭ್ಯಾಸ ನಿಲ್ಲಿಸಬೇಕೇ?',leaveText:'ಇಲ್ಲಿಯವರೆಗಿನ ನಿಮ್ಮ ಉತ್ತರಗಳು ಅಳಿಸಿಹೋಗುತ್ತವೆ.',stay:'ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ',leave:'ನಿಲ್ಲಿಸಿ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ',
   play:'ಧ್ವನಿ ಕೇಳಿ',type:'ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ',typeHint:'ನೀವು ಬರೆದದ್ದನ್ನು Google ನ AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ವೈಯಕ್ತಿಕ ವಿವರ ಬರೆಯಬೇಡಿ.',typeEmpty:'ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಬಟನ್ ಆಯ್ಕೆಮಾಡಿ.',
   send:'ಕಳುಹಿಸಿ',wait:'ನಿರೀಕ್ಷಿಸಿ…',off:'ಬರೆದು ಉತ್ತರಿಸುವುದು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಮೇಲಿನ ಬಟನ್ ಆಯ್ಕೆಮಾಡಿ.',go:'ಮುಂದುವರಿಸಿ',score:'ನಿಮ್ಮ ಅಂಕ',sign:'ಅಪಾಯದ ಸೂಚನೆ',help:'ಹಣ ಹೋಯಿತೇ ಅಥವಾ ವಿವರ ಹಂಚಿದಿರಾ? 1930 ಮತ್ತು ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೆ ಕರೆ ಮಾಡಿ.',again:'ಮತ್ತೊಂದು ಅಭ್ಯಾಸ',tip:'ಸಲಹೆ'}}
+
+// Text for the longer calls
+UI.en.call={
+ "length": "6 to 8 turns",
+ "setup": "Before the call",
+ "name": "Guest name (a nickname is fine)",
+ "nameHint": "The caller will use it. It stays on this screen and is never saved.",
+ "nameBad": "Please use letters only, no numbers.",
+ "skip": "Skip",
+ "level": "How hard?",
+ "levels": {
+  "easy": [
+   "Easy",
+   "Shows a clue on each turn"
+  ],
+  "medium": [
+   "Medium",
+   "No clues"
+  ],
+  "tricky": [
+   "Tricky",
+   "A calm, polite caller"
+  ]
+ },
+ "incoming": "Incoming practice call",
+ "unknown": "Unknown caller",
+ "ringHint": "Take your time. It will keep ringing.",
+ "answer": "Answer",
+ "decline": "Decline",
+ "hangup": "Hang up",
+ "onCall": "Practice call",
+ "caller": "Caller",
+ "you": "You",
+ "clue": "Clue",
+ "replay": "Play again",
+ "soundOff": "Sound off",
+ "soundOn": "Sound on",
+ "moods": {
+  "safe": "Safe choice",
+  "unsure": "Be careful",
+  "risky": "Risky choice"
+ },
+ "end": {
+  "decline": [
+   "Well done. You declined.",
+   "You never have to answer an unknown number."
+  ],
+  "hangup": [
+   "Well done. You hung up.",
+   "Ending the call is always a good answer. You do not need to be polite."
+  ],
+  "finished": [
+   "You did not fall for the trap",
+   "You kept your code safe and left the link alone. Next time you can hang up sooner."
+  ],
+  "trapped": [
+   "Let's try once more",
+   "Nothing was lost. This trick fools many careful people."
+  ]
+ },
+ "trapTitle": "Where the trap was",
+ "before": "You left before the caller got that far.",
+ "tacticTitle": "Tricks the caller used",
+ "tactics": {
+  "familiarity": "Acting familiar",
+  "urgency": "Making you rush",
+  "fear": "Scaring you",
+  "reward": "Offering a reward",
+  "secrecy": "Asking for secrecy"
+ },
+ "sayTitle": "Say this next time",
+ "retry": "Try this call again"
+}
+UI.hi.call={
+ "length": "6 से 8 बार बातचीत",
+ "setup": "कॉल से पहले",
+ "name": "मेहमान का नाम (उपनाम भी ठीक है)",
+ "nameHint": "फ़ोन करने वाला यही नाम लेगा। यह इसी स्क्रीन पर रहता है, कहीं सेव नहीं होता।",
+ "nameBad": "सिर्फ़ अक्षर लिखें, अंक नहीं।",
+ "skip": "छोड़ें",
+ "level": "कितना कठिन?",
+ "levels": {
+  "easy": [
+   "आसान",
+   "हर बार एक संकेत दिखेगा"
+  ],
+  "medium": [
+   "मध्यम",
+   "कोई संकेत नहीं"
+  ],
+  "tricky": [
+   "मुश्किल",
+   "शांत और विनम्र कॉलर"
+  ]
+ },
+ "incoming": "अभ्यास कॉल आ रही है",
+ "unknown": "अनजान कॉलर",
+ "ringHint": "आराम से सोचें। घंटी बजती रहेगी।",
+ "answer": "उठाएँ",
+ "decline": "काट दें",
+ "hangup": "फ़ोन काटें",
+ "onCall": "अभ्यास कॉल",
+ "caller": "कॉलर",
+ "you": "आप",
+ "clue": "संकेत",
+ "replay": "फिर सुनें",
+ "soundOff": "आवाज़ बंद करें",
+ "soundOn": "आवाज़ चालू करें",
+ "moods": {
+  "safe": "सुरक्षित जवाब",
+  "unsure": "सावधान रहें",
+  "risky": "जोखिम भरा जवाब"
+ },
+ "end": {
+  "decline": [
+   "शाबाश। आपने कॉल काट दी।",
+   "अनजान नंबर उठाना ज़रूरी नहीं है।"
+  ],
+  "hangup": [
+   "शाबाश। आपने फ़ोन काट दिया।",
+   "फ़ोन काटना हमेशा अच्छा जवाब है। विनम्र रहना ज़रूरी नहीं।"
+  ],
+  "finished": [
+   "आप जाल में नहीं फँसे",
+   "आपने कोड बचाया और लिंक नहीं खोला। अगली बार फ़ोन और जल्दी काट सकते हैं।"
+  ],
+  "trapped": [
+   "चलिए, एक बार और कोशिश करें",
+   "कोई नुकसान नहीं हुआ। इस चाल में कई सावधान लोग भी फँस जाते हैं।"
+  ]
+ },
+ "trapTitle": "जाल कहाँ था",
+ "before": "कॉलर के वहाँ पहुँचने से पहले ही आपने बात खत्म कर दी।",
+ "tacticTitle": "कॉलर की चालें",
+ "tactics": {
+  "familiarity": "जान-पहचान जताना",
+  "urgency": "जल्दी मचाना",
+  "fear": "डराना",
+  "reward": "इनाम का लालच",
+  "secrecy": "बात छिपाने को कहना"
+ },
+ "sayTitle": "अगली बार यह कहें",
+ "retry": "यही कॉल फिर आज़माएँ"
+}
+UI.kn.call={
+ "length": "6 ರಿಂದ 8 ಬಾರಿ ಮಾತು",
+ "setup": "ಕರೆಗೂ ಮೊದಲು",
+ "name": "ಅತಿಥಿ ಹೆಸರು (ಅಡ್ಡಹೆಸರೂ ಸರಿ)",
+ "nameHint": "ಕರೆ ಮಾಡುವವರು ಈ ಹೆಸರು ಬಳಸುತ್ತಾರೆ. ಇದು ಈ ಪರದೆಯಲ್ಲೇ ಇರುತ್ತದೆ, ಎಲ್ಲಿಯೂ ಉಳಿಸುವುದಿಲ್ಲ.",
+ "nameBad": "ಅಕ್ಷರಗಳನ್ನು ಮಾತ್ರ ಬರೆಯಿರಿ, ಅಂಕಿಗಳು ಬೇಡ.",
+ "skip": "ಬಿಟ್ಟುಬಿಡಿ",
+ "level": "ಎಷ್ಟು ಕಷ್ಟ?",
+ "levels": {
+  "easy": [
+   "ಸುಲಭ",
+   "ಪ್ರತಿ ಬಾರಿ ಒಂದು ಸುಳಿವು ಕಾಣುತ್ತದೆ"
+  ],
+  "medium": [
+   "ಮಧ್ಯಮ",
+   "ಸುಳಿವು ಇಲ್ಲ"
+  ],
+  "tricky": [
+   "ಕಠಿಣ",
+   "ಶಾಂತ, ವಿನಯದ ಕರೆದಾರ"
+  ]
+ },
+ "incoming": "ಅಭ್ಯಾಸದ ಕರೆ ಬರುತ್ತಿದೆ",
+ "unknown": "ಅಪರಿಚಿತ ಕರೆ",
+ "ringHint": "ನಿಧಾನವಾಗಿ ಯೋಚಿಸಿ. ರಿಂಗ್ ಆಗುತ್ತಲೇ ಇರುತ್ತದೆ.",
+ "answer": "ಸ್ವೀಕರಿಸಿ",
+ "decline": "ತಿರಸ್ಕರಿಸಿ",
+ "hangup": "ಕರೆ ಮುಗಿಸಿ",
+ "onCall": "ಅಭ್ಯಾಸದ ಕರೆ",
+ "caller": "ಕರೆ ಮಾಡಿದವರು",
+ "you": "ನೀವು",
+ "clue": "ಸುಳಿವು",
+ "replay": "ಮತ್ತೆ ಕೇಳಿ",
+ "soundOff": "ಧ್ವನಿ ನಿಲ್ಲಿಸಿ",
+ "soundOn": "ಧ್ವನಿ ಹಾಕಿ",
+ "moods": {
+  "safe": "ಸುರಕ್ಷಿತ ಆಯ್ಕೆ",
+  "unsure": "ಎಚ್ಚರ ಇರಲಿ",
+  "risky": "ಅಪಾಯದ ಆಯ್ಕೆ"
+ },
+ "end": {
+  "decline": [
+   "ಶಭಾಷ್. ನೀವು ಕರೆ ತಿರಸ್ಕರಿಸಿದಿರಿ.",
+   "ಅಪರಿಚಿತ ಸಂಖ್ಯೆಯ ಕರೆ ಸ್ವೀಕರಿಸಲೇಬೇಕೆಂದಿಲ್ಲ."
+  ],
+  "hangup": [
+   "ಶಭಾಷ್. ನೀವು ಕರೆ ಮುಗಿಸಿದಿರಿ.",
+   "ಕರೆ ಮುಗಿಸುವುದು ಯಾವಾಗಲೂ ಒಳ್ಳೆಯ ಉತ್ತರ. ವಿನಯ ತೋರಲೇಬೇಕೆಂದಿಲ್ಲ."
+  ],
+  "finished": [
+   "ನೀವು ಬಲೆಗೆ ಬೀಳಲಿಲ್ಲ",
+   "ಕೋಡ್ ಸುರಕ್ಷಿತವಾಗಿಟ್ಟಿರಿ, ಲಿಂಕ್ ತೆರೆಯಲಿಲ್ಲ. ಮುಂದಿನ ಬಾರಿ ಇನ್ನೂ ಬೇಗ ಕರೆ ಮುಗಿಸಬಹುದು."
+  ],
+  "trapped": [
+   "ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸೋಣ",
+   "ಏನೂ ನಷ್ಟವಾಗಿಲ್ಲ. ಜಾಗರೂಕರಾದ ಅನೇಕರೂ ಈ ತಂತ್ರಕ್ಕೆ ಮೋಸಹೋಗುತ್ತಾರೆ."
+  ]
+ },
+ "trapTitle": "ಬಲೆ ಎಲ್ಲಿತ್ತು",
+ "before": "ಕರೆ ಮಾಡಿದವರು ಅಲ್ಲಿಗೆ ಬರುವ ಮೊದಲೇ ನೀವು ಮುಗಿಸಿದಿರಿ.",
+ "tacticTitle": "ಅವರು ಬಳಸಿದ ತಂತ್ರಗಳು",
+ "tactics": {
+  "familiarity": "ಪರಿಚಯ ಇರುವಂತೆ ನಟಿಸುವುದು",
+  "urgency": "ಅವಸರ ಮಾಡುವುದು",
+  "fear": "ಹೆದರಿಸುವುದು",
+  "reward": "ಬಹುಮಾನದ ಆಮಿಷ",
+  "secrecy": "ಗುಟ್ಟಾಗಿಡಲು ಹೇಳುವುದು"
+ },
+ "sayTitle": "ಮುಂದಿನ ಬಾರಿ ಹೀಗೆ ಹೇಳಿ",
+ "retry": "ಇದೇ ಕರೆ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+}
