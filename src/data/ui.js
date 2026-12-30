@@ -149,7 +149,7 @@ export const UI={
   "unclear": "That was not clear, so it was not scored. Try again, or choose a reply above.",
   "live": {
    "scripted": "Practise this call without AI",
-   "blocked": {"site": ["Today's AI calls are finished", "ScamDrill can make only a few AI calls each day, and all of them have been used. New ones start after midnight, India time. You can still practise this call now with recorded voices."], "you": ["You have used today's 3 AI calls", "Well done for practising. You can have 3 more tomorrow. People who share your internet connection share these calls too. You can still practise this call now with recorded voices."], "down": ["AI calls are taking a break", "The AI caller is not available right now. You can still practise this call with recorded voices."]},
+   "blocked": {"site": ["Today's AI calls are finished", "ScamDrill can make only a few AI calls each day, and all of them have been used. New ones start after midnight, India time. You can still practise this call now with recorded voices."], "you": ["You have used today's 5 AI calls", "Well done for practising. You can have 5 more tomorrow. People who share your internet connection share these calls too. You can still practise this call now with recorded voices."], "down": ["AI calls are taking a break", "The AI caller is not available right now. You can still practise this call with recorded voices."]},
    "start": "Talk with an AI caller",
    "buttons": "Choose replies instead",
    "title": "Talk with an AI caller",
@@ -321,7 +321,7 @@ export const UI={
   "unclear": "जवाब साफ़ नहीं था, इसलिए उसके अंक नहीं गिने गए। फिर से लिखें, या ऊपर से जवाब चुनें।",
   "live": {
    "scripted": "यह कॉल AI के बिना करें",
-   "blocked": {"site": ["आज की AI कॉल पूरी हो गई हैं", "ScamDrill में रोज़ कुछ ही AI कॉल हो सकती हैं, और आज की सभी हो चुकी हैं। नई कॉल रात 12 बजे के बाद शुरू होंगी। आप यह अभ्यास अभी भी रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"], "you": ["आपकी आज की 3 AI कॉल पूरी हो गई हैं", "अभ्यास करने के लिए शाबाश। कल आप 3 कॉल और कर सकते हैं। एक ही इंटरनेट कनेक्शन वाले लोगों की कॉल साथ में गिनी जाती हैं। आप यह अभ्यास अभी भी रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"], "down": ["AI कॉल अभी बंद हैं", "AI कॉलर अभी उपलब्ध नहीं है। आप यह अभ्यास रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"]},
+   "blocked": {"site": ["आज की AI कॉल पूरी हो गई हैं", "ScamDrill में रोज़ कुछ ही AI कॉल हो सकती हैं, और आज की सभी हो चुकी हैं। नई कॉल रात 12 बजे के बाद शुरू होंगी। आप यह अभ्यास अभी भी रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"], "you": ["आपकी आज की 5 AI कॉल पूरी हो गई हैं", "अभ्यास करने के लिए शाबाश। कल आप 5 कॉल और कर सकते हैं। एक ही इंटरनेट कनेक्शन वाले लोगों की कॉल साथ में गिनी जाती हैं। आप यह अभ्यास अभी भी रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"], "down": ["AI कॉल अभी बंद हैं", "AI कॉलर अभी उपलब्ध नहीं है। आप यह अभ्यास रिकॉर्ड की हुई आवाज़ों के साथ कर सकते हैं।"]},
    "start": "AI कॉलर से बात करें",
    "buttons": "इसके बजाय जवाब चुनें",
    "title": "AI कॉलर से बात करें",
@@ -493,7 +493,7 @@ export const UI={
   "unclear": "ಉತ್ತರ ಸ್ಪಷ್ಟವಾಗಿರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದಕ್ಕೆ ಅಂಕ ನೀಡಿಲ್ಲ. ಮತ್ತೆ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಉತ್ತರ ಆರಿಸಿ.",
   "live": {
    "scripted": "AI ಇಲ್ಲದೆ ಈ ಕರೆ ಅಭ್ಯಾಸ ಮಾಡಿ",
-   "blocked": {"site": ["ಇಂದಿನ AI ಕರೆಗಳು ಮುಗಿದಿವೆ", "ScamDrill ನಲ್ಲಿ ದಿನಕ್ಕೆ ಕೆಲವು AI ಕರೆಗಳು ಮಾತ್ರ ಸಾಧ್ಯ, ಇಂದಿನವು ಎಲ್ಲವೂ ಮುಗಿದಿವೆ. ರಾತ್ರಿ 12 ಗಂಟೆಯ ನಂತರ ಹೊಸ ಕರೆಗಳು ಸಿಗುತ್ತವೆ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಈಗಲೂ ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."], "you": ["ನಿಮ್ಮ ಇಂದಿನ 3 AI ಕರೆಗಳು ಮುಗಿದಿವೆ", "ಅಭ್ಯಾಸ ಮಾಡಿದ್ದಕ್ಕೆ ಶಭಾಷ್. ನಾಳೆ ಇನ್ನೂ 3 ಕರೆ ಮಾಡಬಹುದು. ಒಂದೇ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಬಳಸುವವರ ಕರೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ಎಣಿಸಲಾಗುತ್ತದೆ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಈಗಲೂ ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."], "down": ["AI ಕರೆಗಳು ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ", "AI ಕರೆ ಮಾಡುವವರು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."]},
+   "blocked": {"site": ["ಇಂದಿನ AI ಕರೆಗಳು ಮುಗಿದಿವೆ", "ScamDrill ನಲ್ಲಿ ದಿನಕ್ಕೆ ಕೆಲವು AI ಕರೆಗಳು ಮಾತ್ರ ಸಾಧ್ಯ, ಇಂದಿನವು ಎಲ್ಲವೂ ಮುಗಿದಿವೆ. ರಾತ್ರಿ 12 ಗಂಟೆಯ ನಂತರ ಹೊಸ ಕರೆಗಳು ಸಿಗುತ್ತವೆ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಈಗಲೂ ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."], "you": ["ನಿಮ್ಮ ಇಂದಿನ 5 AI ಕರೆಗಳು ಮುಗಿದಿವೆ", "ಅಭ್ಯಾಸ ಮಾಡಿದ್ದಕ್ಕೆ ಶಭಾಷ್. ನಾಳೆ ಇನ್ನೂ 5 ಕರೆ ಮಾಡಬಹುದು. ಒಂದೇ ಇಂಟರ್ನೆಟ್ ಸಂಪರ್ಕ ಬಳಸುವವರ ಕರೆಗಳನ್ನು ಒಟ್ಟಿಗೆ ಎಣಿಸಲಾಗುತ್ತದೆ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಈಗಲೂ ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."], "down": ["AI ಕರೆಗಳು ಸದ್ಯಕ್ಕೆ ಲಭ್ಯವಿಲ್ಲ", "AI ಕರೆ ಮಾಡುವವರು ಈಗ ಲಭ್ಯವಿಲ್ಲ. ಧ್ವನಿಮುದ್ರಿತ ಕರೆಯೊಂದಿಗೆ ನೀವು ಅಭ್ಯಾಸ ಮಾಡಬಹುದು."]},
    "start": "AI ಕರೆಗಾರರ ಜೊತೆ ಮಾತಾಡಿ",
    "buttons": "ಬದಲಿಗೆ ಉತ್ತರ ಆರಿಸಿ",
    "title": "AI ಕರೆಗಾರರ ಜೊತೆ ಮಾತಾಡಿ",

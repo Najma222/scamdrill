@@ -105,7 +105,7 @@ Never commit `.env`.
 
 **Deploy:** import the repo in Vercel, then add `GEMINI_API_KEY` and `GEMINI_MODEL`. The live AI call also needs `SARVAM_API_KEY`; without it, the caller uses the device's voice and you reply by typing or buttons.
 
-**Daily limit for AI calls:** 20 a day for the whole site and 3 per visitor, to protect the voice credit. The count needs a free Redis store: in Vercel, add **Upstash Redis** to the project (it sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`), then redeploy. Without the store, AI calls stay off and scripted calls still work.
+**Daily limit for AI calls:** 20 a day for the whole site, 5 per visitor, and at most ₹60 of voice credit a day. The count needs a free Redis store: in Vercel, add **Upstash Redis** to the project (it sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`), then redeploy. Without the store, AI calls stay off and scripted calls still work.
 
 ## What's next
 
