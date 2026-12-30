@@ -15,6 +15,9 @@ Made for older people, first-time smartphone users, and anyone who answers a lit
 
 <img src="docs/screenshots/home.png" width="24%" alt="Home screen with a large Take a call button and a list of calls"> <img src="docs/screenshots/ringing.png" width="24%" alt="Incoming practice call with Decline and Answer"> <img src="docs/screenshots/call.png" width="24%" alt="During a call: the caller's words in large text and three replies"> <img src="docs/screenshots/result.png" width="24%" alt="Result with a score and a sentence to say next time">
 
+<br><br>
+<img src="docs/screenshots/desktop.png" width="98%" alt="On a computer: the caller and Hang up on the left, captions and replies on the right">
+
 </div>
 
 ## Why
@@ -27,7 +30,8 @@ Reading "never share your OTP" is easy. Remembering it while a stern voice says 
 - **Different every time.** Opening lines, pressure lines and reply order change, and your answers change what the caller says. "Take a call" never repeats the last one.
 - **Hang up whenever you like.** Declining or ending a call counts as a success.
 - **Kind feedback** after each reply, never shaming.
-- **A clear result:** where the trap was, which tricks were used, and one sentence to say next time.
+- **A clear result:** where the trap was, which tricks were used, and one sentence to say next time, with a timeline of the whole call.
+- **Fits any screen:** a phone layout, and a two-sided one for laptops and large monitors.
 - **Three levels:** Easy shows clues, Medium has none, and Tricky has a calmer caller.
 - **English, Hindi and Kannada**, with light and dark screens.
 
@@ -92,10 +96,10 @@ npm install
 npm run dev
 ```
 
-No keys are needed for this. To try typed replies too:
+No keys are needed for the calls. To try typed replies too:
 
 1. Copy `.env.example` to `.env` and add your Gemini key.
-2. Run `npx vercel dev`.
+2. Restart `npm run dev`. It runs the typed-reply function on your computer.
 
 Never commit `.env`.
 
@@ -114,7 +118,7 @@ Never commit `.env`.
 - [ ] Speak your replies instead of tapping
 - [ ] A "That's suspicious" button during calls
 - [ ] Genuine calls, so people learn to check rather than fear every call
-- [ ] More scenarios, a result timeline and passport stamps
+- [ ] More scenarios, and passport stamps
 
 ## Credits
 

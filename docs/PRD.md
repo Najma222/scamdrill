@@ -7,8 +7,8 @@ Elderly people and others new to digital scams practise responding safely.
 Round 2: 29 Dec 11:59 PM. Round 3: 30 Dec to 1 Jan (GitHub, live link, video), only if shortlisted.
 
 ## Already in the starter
-Home with "Take a call" (never the last call again), six full calls of 6 to 8 turns, guest name, three levels, random lines and shuffled choices, score ring, trap and tricks on the result, typed AI reply with button fallback. English, Hindi and Kannada. Light and dark.
-Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios, result timeline, passport stamps.
+Home with "Take a call" (never the last call again), six full calls of 6 to 8 turns, guest name, three levels, random lines and shuffled choices, score ring, trap and tricks on the result, typed AI reply with button fallback. English, Hindi and Kannada. Light and dark. Result timeline. Two-sided layout from 900px wide; Hang up is always on screen.
+Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios, passport stamps.
 
 ## Flow
 Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. Back undoes the last choice and its points.
@@ -26,7 +26,7 @@ Language (first visit) -> home -> "This is practice" -> guest name and level -> 
 2. Unzip, open a terminal in the folder, run `npm install`.
 3. `npm run dev` and test the button drills (typed replies will not work here).
 4. Create a free key in Google AI Studio. Copy `.env.example` to `.env` and paste it.
-5. `npx vercel dev` (log in when asked) and test typed replies.
+5. Add the Gemini key to `.env`, restart `npm run dev` and test typed replies.
 6. Push to a public GitHub repo. Check that `.env` is not in it.
 7. Import the repo in Vercel, add GEMINI_API_KEY and GEMINI_MODEL in Environment Variables, deploy.
 8. Open the live link on a phone in a private window.

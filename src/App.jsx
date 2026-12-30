@@ -66,13 +66,14 @@ export default function App(){
   })
 
   return <div className={'app '+screen}>
-    {firstRun
-      ? <p className="banner"><span lang="en">PRACTICE ONLY</span> · <span lang="hi">सिर्फ़ अभ्यास</span> · <span lang="kn">ಕೇವಲ ಅಭ್ಯಾಸ</span></p>
+    <header>{firstRun
+      ? <p className="banner all"><span lang="en">PRACTICE ONLY</span> <span lang="hi">सिर्फ़ अभ्यास</span> <span lang="kn">ಕೇವಲ ಅಭ್ಯಾಸ</span></p>
       : <p className="banner">{u.practice}</p>}
-    {canBack && <nav><button className="small" onClick={back}><Icon name="back"/>{u.back}</button>
-      <button className="small" onClick={home}><Icon name="home"/>{u.home}</button></nav>}
+    {(canBack || screen==='home') && <nav>{canBack ? <><button className="small" onClick={back}><Icon name="back"/>{u.back}</button>
+      <button className="small" onClick={home}><Icon name="home"/>{u.home}</button></>
+      : <><b className="brand">ScamDrill</b><button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button></>}</nav>}</header>
     <main key={screen}>
-      {screen==='lang' && <section className="pad">
+      {screen==='lang' && <section className="pad sheet">
         <h1 tabIndex="-1" data-focus>{firstRun ? LANGS.map(([c])=><span key={c} lang={c}>{PICK[c]}</span>) : PICK[lang]}</h1>
         {LANGS.map(([c,n])=>{ const on=!firstRun && lang===c
           return <button key={c} className={on?'language on':'language'} aria-current={on||undefined} onClick={()=>chooseLang(c)}>
@@ -81,14 +82,13 @@ export default function App(){
       {screen==='home' && <>
         <section className="hero">
           <svg className="handset" viewBox="0 0 170 170" aria-hidden="true"><path d="M20 62c-14-22-8-46 12-52 10-3 18 4 22 14l8 24c3 9 0 16-8 21l-10 7c10 24 28 42 52 52l7-10c5-8 12-11 21-8l24 8c10 4 17 12 14 22-6 20-30 26-52 12C70 126 42 98 20 62z"/></svg>
-          <div className="brand"><b>ScamDrill</b><button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button></div>
-          <h1 tabIndex="-1" data-focus>{u.heroTitle}</h1><p>{u.heroText}</p>
+          <div><h1 tabIndex="-1" data-focus>{u.heroTitle}</h1><p>{u.heroText}</p></div>
           <button className="take" onClick={takeCall}><Icon name="phone"/>{u.take}</button></section>
         <section className="pad choose"><h2>{u.or}</h2>
           <ul>{calls.map(c=><li key={c.id}><button className="row" onClick={()=>open(c,false)}>
-            <span><b>{c.title[lang]}</b><span>{u.call.levels[c.level][0]} · {u.call.length}</span></span><Icon name="next"/></button></li>)}</ul></section></>}
+            <span><b>{c.title[lang]}</b><span className="about">{c.about[lang]}</span><span>{u.call.levels[c.level][0]} · {u.call.length}</span></span><Icon name="next"/></button></li>)}</ul></section></>}
 
-      {screen==='intro' && <section className="pad">
+      {screen==='intro' && <section className="pad sheet">
         <h1 tabIndex="-1" data-focus>{u.introTitle}</h1>
         <p className="lead"><b>{surprise ? u.surprise[0] : call.title[lang]}</b>{surprise ? u.surprise[1] : call.about[lang]}</p>
         <ul className="points">{u.intro.map(t=><li key={t}><Icon name="check"/><span>{t}</span></li>)}</ul>

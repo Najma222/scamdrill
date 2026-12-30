@@ -1,9 +1,11 @@
 // npm run check:calls - every line in 3 languages, every path 6 to 8 turns, no real-looking numbers.
 import fs from 'node:fs'
 import {resolveCalls} from '../src/lib/call.js'
+import {UI} from '../src/data/ui.js'
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'))
 const calls=resolveCalls(read('src/data/calls.json'),read('src/data/parts.json')), bad=[]
-const tactics=['familiarity','urgency','fear','reward','secrecy']
+const tactics=Object.keys(UI.en.call.tactics), asks=['code','pin','link','app','payment']
+for(const l of ['hi','kn']) for(const t of tactics) if(!UI[l].call.tactics[t]) bad.push(`tactic ${t}: missing ${l}`)
 for(const c of calls){
   const walk=(o,p)=>{ if(!o || typeof o!=='object') return
     if('en' in o) for(const l of ['en','hi','kn']){ if(!o[l]?.trim()) bad.push(`${p}: missing ${l}`)
@@ -20,6 +22,7 @@ for(const c of calls){
   go(c.start,1,[])
   for(const [id,t] of Object.entries(c.turns)){
     if(!tactics.includes(t.tactic)) bad.push(`${c.id}.${id}: unknown tactic`)
+    if((t.stage==='trap')!==asks.includes(t.tactic)) bad.push(`${c.id}.${id}: a trap must be labelled with what it asks for`)
     if(t.choices.map(x=>x.type).sort().join()!=='ask,check,go') bad.push(`${c.id}.${id}: needs go, ask and check`)
     if(!t.lines.some(l=>!l.level)) bad.push(`${c.id}.${id}: needs a normal line`) }
   const lo=Math.min(...lengths), hi=Math.max(...lengths)
