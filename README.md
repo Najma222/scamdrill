@@ -13,7 +13,7 @@ Made for older people, first-time smartphone users, and anyone who answers a lit
 ![Replies by Google Gemini](https://img.shields.io/badge/Typed_replies-Google_Gemini-1f4fd8)
 ![English, Hindi, Kannada](https://img.shields.io/badge/English_%7C_हिंदी_%7C_ಕನ್ನಡ-101828)
 
-<img src="docs/screenshots/home.png" width="24%" alt="Home screen with a large Take a call button and a list of calls"> <img src="docs/screenshots/ringing.png" width="24%" alt="Incoming practice call with Decline and Answer"> <img src="docs/screenshots/call.png" width="24%" alt="During a call: the caller's words in large text and three replies"> <img src="docs/screenshots/result.png" width="24%" alt="Result with a score and a sentence to say next time">
+<img src="docs/screenshots/home.png" width="24%" alt="Home screen with a large Take a call button and a card for each call"> <img src="docs/screenshots/ringing.png" width="24%" alt="Incoming practice call with Decline and Answer"> <img src="docs/screenshots/call.png" width="24%" alt="During a call: the caller's words in large text and three replies"> <img src="docs/screenshots/result.png" width="24%" alt="Result with a score and a sentence to say next time">
 
 <br><br>
 <img src="docs/screenshots/desktop.png" width="98%" alt="On a computer: the caller and Hang up on the left, captions and replies on the right">
@@ -48,17 +48,7 @@ The research behind them is in [docs/SCENARIOS.md](docs/SCENARIOS.md).
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Take a call] --> B[Ringing]
-  B -->|Decline| R[Result]
-  B -->|Answer| C[Caller speaks]
-  C --> D{Your reply}
-  D -->|Hang up| R
-  D -->|Choose or type| F[Kind feedback]
-  F -->|Next turn| C
-  F -->|Call ends| R
-```
+<img src="docs/how-it-works.svg" width="100%" alt="Take a call. It rings: decline to go to the result, or answer. The caller speaks, you choose or type a reply and get feedback, then the next turn begins. Hanging up, or the end of the call, leads to the result and score.">
 
 | Part | Used for |
 | --- | --- |
