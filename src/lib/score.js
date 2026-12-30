@@ -12,8 +12,8 @@ export const kindOf=(stage,type)=>type==='check' ? 'refuse' : type==='ask' ? 'qu
 const ended=p=>p.type==='hangup' || p.type==='decline'
 const value=(call,p)=>p.trap ? 0 : ended(p) ? (call.genuine ? GENUINE.hangup : 100) : (call.genuine ? GENUINE : POINTS)[p.kind]
 const average=a=>a.reduce((x,y)=>x+y,0)/a.length
-// Hanging up counts as refusing, but not on a turn that already has a reply: that mistake still counts.
-const scored=picks=>picks.filter(p=>p.type!=='decline' && !p.after)
+// Replies nobody could judge are left out. Hanging up counts as refusing, but not on a turn that already has a reply: that mistake still counts.
+const scored=picks=>picks.filter(p=>p.type!=='decline' && !p.after && !p.unscored)
 
 export function score(call,picks){
   const at=p=>STAGE[call.turns[p.turn].stage]

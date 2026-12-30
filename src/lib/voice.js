@@ -24,10 +24,11 @@ function deviceVoice(lang){
   return all.find(v=>code(v)===lang+'-in') || all.find(v=>code(v).split('-')[0]===lang) || null
 }
 
-export function speak(text,lang,file,onDone){
+// `ready` is a voice already fetched for this line. It is used before any recording.
+export function speak(text,lang,file,onDone,ready){
   stop()
   const a=element()
-  let timer, utter=null, over=false, held=false, useDevice=!recorded.has(file)
+  let timer, utter=null, over=false, held=false, useDevice=!ready && !recorded.has(file)
   const device=()=>{ useDevice=true; if(over || held) return
     const voice=synth ? deviceVoice(lang) : null
     if(voice===null) return me.end('novoice')
@@ -47,6 +48,6 @@ export function speak(text,lang,file,onDone){
     hold(){ held=true; clearTimeout(timer); a.pause(); if(utter){ utter=null; synth.cancel() } },
     go(){ if(!held) return; held=false; useDevice ? device() : play() }}
   if(useDevice) return device()
-  a.src='/audio/'+file; a.onended=()=>me.end()
+  a.src=ready||'/audio/'+file; a.onended=()=>me.end()
   play()
 }

@@ -29,9 +29,19 @@ export function makeRun(call,level,last){
   return run
 }
 
-// Remove the guest name and any number before typed words leave the device.
+// The live AI call goes through these turns in order, one reply each. The app, not the AI, decides the stage.
+export const PLAN={power:['open','claim','problem','small','urgency','secrecy','trap1','trap2']}
+
+// Spoken numbers. Three or more in a row are treated as a code, a phone or an account number.
+const NUMBERS=`zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand double triple oh
+शून्य ज़ीरो जीरो एक दो तीन चार पाँच पांच छह छः छे सात आठ नौ दस बीस तीस चालीस पचास साठ सत्तर अस्सी नब्बे सौ हज़ार हजार डबल वन टू थ्री फोर फ़ोर फाइव फ़ाइव सिक्स सेवन एट नाइन
+ಸೊನ್ನೆ ಶೂನ್ಯ ಒಂದು ಎರಡು ಮೂರು ನಾಲ್ಕು ಐದು ಆರು ಏಳು ಎಂಟು ಒಂಬತ್ತು ಒಂಭತ್ತು ಹತ್ತು ಇಪ್ಪತ್ತು ಮೂವತ್ತು ನಲವತ್ತು ಐವತ್ತು ಅರವತ್ತು ಎಪ್ಪತ್ತು ಎಂಬತ್ತು ತೊಂಬತ್ತು ನೂರು ಸಾವಿರ ಡಬಲ್ ಜೀರೋ ವನ್ ಟೂ ತ್ರೀ ಫೋರ್ ಫೈವ್ ಸಿಕ್ಸ್ ಸೆವೆನ್ ಏಯ್ಟ್ ನೈನ್
+shunya ek do teen char chaar paanch panch chhe chah saat aath nau das sonne ondu eradu mooru muru nalku aidu aaru elu entu ombattu hattu`.split(/\s+/)
+const SPOKEN=new RegExp(`(?<![\\p{L}\\p{M}])(?:(?:${NUMBERS.sort((a,b)=>b.length-a.length).join('|')}|\\p{Nd}+)(?![\\p{L}\\p{M}])[\\s,.-]*){3,}`,'giu')
+
+// Remove the guest name and any number, in digits or words, before the user's words leave the device.
 export function redact(text,name){
-  let t=text.replace(/\d(?:[\s-]?\d){3,}/g,'[number]')
+  let t=text.replace(/\p{Nd}(?:[\s,.-]?\p{Nd}){3,}/gu,'[number]').replace(SPOKEN,'[number] ').trim()
   for(const w of name.split(/\s+/).filter(Boolean)){
     const safe=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')
     t=t.replace(new RegExp(`(?<![\\p{L}\\p{M}])${safe}${[...w].length<3?'(?![\\p{L}\\p{M}])':''}`,'giu'),'[name]')

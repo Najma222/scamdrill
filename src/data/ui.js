@@ -132,7 +132,8 @@ export const UI={
    "unheard": {
     "blocked": "The sound did not play. Tap the button, or read the words above.",
     "novoice": "This phone has no voice for this language. Please read the words above."
-   }
+   },
+   "unscored": "Not scored"
   },
   "heroTitle": "Practise a scam call, safely",
   "heroText": "We pick one for you. Nothing is real.",
@@ -145,7 +146,31 @@ export const UI={
   "another": "Take a different call",
   "answerThis": "Answer this call",
   "undo": "Change my last answer",
-  "unclear": "That was not clear, so it was not scored. Try again, or choose a reply above."
+  "unclear": "That was not clear, so it was not scored. Try again, or choose a reply above.",
+  "live": {
+   "start": "Talk with an AI caller",
+   "buttons": "Choose replies instead",
+   "title": "Talk with an AI caller",
+   "how": "The caller speaks, then you answer in your own words. It lasts up to 8 turns. Hang up whenever you like.",
+   "warn": "Don't say or type real names, numbers, OTPs or bank details.",
+   "privacy": "Your voice goes to Sarvam to become text. The text goes to Google's AI, which writes the caller's words. We do not keep your voice or your words.",
+   "allow": "Use the microphone",
+   "asking": "Waiting for permission…",
+   "typeInstead": "Type instead",
+   "speaking": "Caller speaking",
+   "thinking": "Thinking",
+   "yours": "Your turn",
+   "speakNow": "Your turn, speak now",
+   "done": "I'm done",
+   "speak": "Tap to speak",
+   "orChoose": "Or choose a reply",
+   "again": "I did not catch that. Please say it once more.",
+   "useButtons": "Still not clear. Choose a reply or type instead.",
+   "noMic": "The microphone is not available. Choose a reply or type instead.",
+   "noListen": "Listening is not working right now. Choose a reply or type instead.",
+   "slow": "The AI was slow, so the caller used a ready-made line.",
+   "slowUnscored": "The AI was slow, so the caller used a ready-made line. Your last reply was not scored."
+  }
  },
  "hi": {
   "practice": "सिर्फ़ अभ्यास",
@@ -277,7 +302,8 @@ export const UI={
    "unheard": {
     "blocked": "आवाज़ नहीं चली। बटन दबाएँ, या ऊपर लिखे शब्द पढ़ें।",
     "novoice": "इस फ़ोन में हिंदी आवाज़ नहीं है। कृपया ऊपर लिखे शब्द पढ़ें।"
-   }
+   },
+   "unscored": "अंक नहीं गिने गए"
   },
   "heroTitle": "ठगी वाली कॉल का सुरक्षित अभ्यास",
   "heroText": "कॉल हम चुनेंगे। कुछ भी असली नहीं है।",
@@ -290,7 +316,31 @@ export const UI={
   "another": "कोई दूसरी कॉल लें",
   "answerThis": "यह कॉल उठाएँ",
   "undo": "पिछला जवाब बदलें",
-  "unclear": "जवाब साफ़ नहीं था, इसलिए उसके अंक नहीं गिने गए। फिर से लिखें, या ऊपर से जवाब चुनें।"
+  "unclear": "जवाब साफ़ नहीं था, इसलिए उसके अंक नहीं गिने गए। फिर से लिखें, या ऊपर से जवाब चुनें।",
+  "live": {
+   "start": "AI कॉलर से बात करें",
+   "buttons": "इसके बजाय जवाब चुनें",
+   "title": "AI कॉलर से बात करें",
+   "how": "पहले कॉलर बोलेगा, फिर आप अपने शब्दों में जवाब दें। बातचीत ज़्यादा से ज़्यादा 8 बार चलेगी। जब चाहें फ़ोन काट दें।",
+   "warn": "असली नाम, नंबर, OTP या बैंक की जानकारी न बोलें, न लिखें।",
+   "privacy": "आपकी आवाज़ को लिखित शब्दों में बदलने के लिए Sarvam को भेजा जाता है। वे शब्द Google के AI को जाते हैं, जो कॉलर की बात लिखता है। हम आपकी आवाज़ या शब्द नहीं रखते।",
+   "allow": "माइक इस्तेमाल करें",
+   "asking": "अनुमति का इंतज़ार…",
+   "typeInstead": "लिखकर जवाब दें",
+   "speaking": "कॉलर बोल रहा है",
+   "thinking": "सोच रहा है",
+   "yours": "आपकी बारी",
+   "speakNow": "आपकी बारी, अब बोलिए",
+   "done": "बोल लिया",
+   "speak": "बोलने के लिए दबाएँ",
+   "orChoose": "या जवाब चुनें",
+   "again": "ठीक से सुनाई नहीं दिया। कृपया एक बार फिर बोलिए।",
+   "useButtons": "अब भी साफ़ नहीं हुआ। जवाब चुनें या लिखें।",
+   "noMic": "माइक नहीं चल रहा। जवाब चुनें या लिखें।",
+   "noListen": "अभी आवाज़ सुनना काम नहीं कर रहा। जवाब चुनें या लिखें।",
+   "slow": "AI को देर हुई, इसलिए कॉलर ने पहले से तैयार बात कही।",
+   "slowUnscored": "AI को देर हुई, इसलिए कॉलर ने पहले से तैयार बात कही। आपके पिछले जवाब के अंक नहीं गिने गए।"
+  }
  },
  "kn": {
   "practice": "ಕೇವಲ ಅಭ್ಯಾಸ",
@@ -422,7 +472,8 @@ export const UI={
    "unheard": {
     "blocked": "ಧ್ವನಿ ಬರಲಿಲ್ಲ. ಬಟನ್ ಒತ್ತಿ, ಅಥವಾ ಮೇಲಿನ ಮಾತುಗಳನ್ನು ಓದಿ.",
     "novoice": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಮೇಲಿನ ಮಾತುಗಳನ್ನು ಓದಿ."
-   }
+   },
+   "unscored": "ಅಂಕ ನೀಡಿಲ್ಲ"
   },
   "heroTitle": "ವಂಚನೆ ಕರೆಯ ಸುರಕ್ಷಿತ ಅಭ್ಯಾಸ",
   "heroText": "ಕರೆಯನ್ನು ನಾವೇ ಆರಿಸುತ್ತೇವೆ. ಯಾವುದೂ ನಿಜವಲ್ಲ.",
@@ -435,6 +486,30 @@ export const UI={
   "another": "ಬೇರೆ ಕರೆ ಸ್ವೀಕರಿಸಿ",
   "answerThis": "ಈ ಕರೆ ಸ್ವೀಕರಿಸಿ",
   "undo": "ಹಿಂದಿನ ಉತ್ತರ ಬದಲಿಸಿ",
-  "unclear": "ಉತ್ತರ ಸ್ಪಷ್ಟವಾಗಿರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದಕ್ಕೆ ಅಂಕ ನೀಡಿಲ್ಲ. ಮತ್ತೆ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಉತ್ತರ ಆರಿಸಿ."
+  "unclear": "ಉತ್ತರ ಸ್ಪಷ್ಟವಾಗಿರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದಕ್ಕೆ ಅಂಕ ನೀಡಿಲ್ಲ. ಮತ್ತೆ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಉತ್ತರ ಆರಿಸಿ.",
+  "live": {
+   "start": "AI ಕರೆಗಾರರ ಜೊತೆ ಮಾತಾಡಿ",
+   "buttons": "ಬದಲಿಗೆ ಉತ್ತರ ಆರಿಸಿ",
+   "title": "AI ಕರೆಗಾರರ ಜೊತೆ ಮಾತಾಡಿ",
+   "how": "ಮೊದಲು ಕರೆ ಮಾಡಿದವರು ಮಾತಾಡುತ್ತಾರೆ, ನಂತರ ನೀವು ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಉತ್ತರಿಸಿ. ಹೆಚ್ಚೆಂದರೆ 8 ಬಾರಿ ಮಾತುಕತೆ. ಯಾವಾಗ ಬೇಕಾದರೂ ಕರೆ ಕಟ್ ಮಾಡಿ.",
+   "warn": "ನಿಜವಾದ ಹೆಸರು, ಸಂಖ್ಯೆ, OTP ಅಥವಾ ಬ್ಯಾಂಕ್ ವಿವರಗಳನ್ನು ಹೇಳಬೇಡಿ, ಬರೆಯಬೇಡಿ.",
+   "privacy": "ನಿಮ್ಮ ಧ್ವನಿಯನ್ನು ಪಠ್ಯವಾಗಿಸಲು Sarvam ಗೆ ಕಳುಹಿಸುತ್ತೇವೆ. ಆ ಪಠ್ಯ Google ನ AI ಗೆ ಹೋಗುತ್ತದೆ, ಅದು ಕರೆ ಮಾಡಿದವರ ಮಾತು ಬರೆಯುತ್ತದೆ. ನಿಮ್ಮ ಧ್ವನಿ ಅಥವಾ ಮಾತುಗಳನ್ನು ನಾವು ಉಳಿಸುವುದಿಲ್ಲ.",
+   "allow": "ಮೈಕ್ ಬಳಸಿ",
+   "asking": "ಅನುಮತಿಗಾಗಿ ಕಾಯುತ್ತಿದೆ…",
+   "typeInstead": "ಬರೆದು ಉತ್ತರಿಸಿ",
+   "speaking": "ಕರೆ ಮಾಡಿದವರು ಮಾತಾಡುತ್ತಿದ್ದಾರೆ",
+   "thinking": "ಯೋಚಿಸುತ್ತಿದೆ",
+   "yours": "ನಿಮ್ಮ ಸರದಿ",
+   "speakNow": "ನಿಮ್ಮ ಸರದಿ, ಈಗ ಮಾತಾಡಿ",
+   "done": "ಮುಗಿಯಿತು",
+   "speak": "ಮಾತಾಡಲು ಒತ್ತಿ",
+   "orChoose": "ಅಥವಾ ಉತ್ತರ ಆರಿಸಿ",
+   "again": "ಸರಿಯಾಗಿ ಕೇಳಿಸಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಇನ್ನೊಮ್ಮೆ ಹೇಳಿ.",
+   "useButtons": "ಇನ್ನೂ ಸ್ಪಷ್ಟವಾಗಿಲ್ಲ. ಉತ್ತರ ಆರಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",
+   "noMic": "ಮೈಕ್ ಲಭ್ಯವಿಲ್ಲ. ಉತ್ತರ ಆರಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",
+   "noListen": "ಈಗ ಧ್ವನಿ ಕೇಳಿಸಿಕೊಳ್ಳಲು ಆಗುತ್ತಿಲ್ಲ. ಉತ್ತರ ಆರಿಸಿ ಅಥವಾ ಬರೆಯಿರಿ.",
+   "slow": "AI ನಿಧಾನವಾಯಿತು, ಆದ್ದರಿಂದ ಕರೆ ಮಾಡಿದವರು ಸಿದ್ಧ ಮಾತು ಹೇಳಿದರು.",
+   "slowUnscored": "AI ನಿಧಾನವಾಯಿತು, ಆದ್ದರಿಂದ ಕರೆ ಮಾಡಿದವರು ಸಿದ್ಧ ಮಾತು ಹೇಳಿದರು. ನಿಮ್ಮ ಹಿಂದಿನ ಉತ್ತರಕ್ಕೆ ಅಂಕ ನೀಡಿಲ್ಲ."
+  }
  }
 }

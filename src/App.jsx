@@ -2,11 +2,12 @@ import {useEffect,useRef,useState} from 'react'
 import raw from './data/calls.json'
 import parts from './data/parts.json'
 import {LANGS,UI} from './data/ui.js'
-import {resolveCalls} from './lib/call.js'
+import {PLAN,resolveCalls} from './lib/call.js'
 import {loadLang,saveLang} from './lib/lang.js'
 import {pause,resume,stop} from './lib/voice.js'
 import Icon from './components/Icon.jsx'
 import CallDrill from './components/CallDrill.jsx'
+import LiveCall from './components/LiveCall.jsx'
 
 const calls=resolveCalls(raw,parts)
 const PICK={en:'Choose your language',hi:'अपनी भाषा चुनें',kn:'ನಿಮ್ಮ ಭಾಷೆ ಆರಿಸಿ'}
@@ -16,7 +17,7 @@ export default function App(){
   const [lang,setLang]=useState(saved||'en'), u=UI[lang]
   // screen: lang -> home -> intro -> call
   const [screen,setScreen]=useState(saved?'home':'lang'), [firstRun,setFirstRun]=useState(!saved)
-  const [call,setCall]=useState(null), [surprise,setSurprise]=useState(false)
+  const [call,setCall]=useState(null), [surprise,setSurprise]=useState(false), [live,setLive]=useState(false)
   const [guest,setGuest]=useState(''), [canUndo,setCanUndo]=useState(false) // guest: memory only, never saved or sent
   const drill=useRef(null), dialog=useRef(null), lastId=useRef(null)
   const canBack=screen==='intro' || screen==='call' || (screen==='lang' && !firstRun)
@@ -24,10 +25,10 @@ export default function App(){
   const chooseLang=l=>{setLang(l);saveLang(l);setFirstRun(false);setScreen('home')}
   const open=(c,isSurprise)=>{stop();setCall(c);setSurprise(isSurprise);setScreen('intro')}
   const takeCall=()=>{const left=calls.filter(c=>c.id!==lastId.current);open(left[Math.floor(Math.random()*left.length)],true)}
-  const start=()=>{lastId.current=call.id;setScreen('call')}
+  const start=talk=>{setLive(talk);lastId.current=call.id;setScreen('call')}
   const goHome=()=>{stop();setCall(null);setFirstRun(false);setScreen('home')}
   // Leaving a call that is under way always asks first. The caller waits meanwhile.
-  const ask=()=>{ pause(); setCanUndo(drill.current.canUndo()); dialog.current.showModal() }
+  const ask=()=>{ pause(); drill.current.hold?.(); setCanUndo(drill.current.canUndo()); dialog.current.showModal() }
   const active=()=>screen==='call' && drill.current.active()
   const home=()=>active() ? ask() : goHome()
   // One Back for the button, Esc and the phone's own back button.
@@ -98,11 +99,14 @@ export default function App(){
         <h1 tabIndex="-1" data-focus>{u.introTitle}</h1>
         <p className="lead"><b>{surprise ? u.surprise[0] : call.title[lang]}</b>{surprise ? u.surprise[1] : call.about[lang]}</p>
         <ul className="points">{u.intro.map(t=><li key={t}><Icon name="check"/><span>{t}</span></li>)}</ul>
-        <button className="primary big" onClick={start}>{u.start}</button></section>}
+        {!surprise && PLAN[call.id] ? <div className="actions"><button className="primary big" onClick={()=>start(true)}><Icon name="mic"/>{u.live.start}</button>
+          <button onClick={()=>start(false)}>{u.live.buttons}</button></div>
+          : <button className="primary big" onClick={()=>start(false)}>{u.start}</button>}</section>}
 
-      {screen==='call' && <CallDrill control={drill} call={call} lang={lang} u={u} name={guest} setName={setGuest} onAnother={takeCall}/>}
+      {screen==='call' && live && <LiveCall control={drill} call={call} lang={lang} u={u} name={guest} onAnother={takeCall}/>}
+      {screen==='call' && !live && <CallDrill control={drill} call={call} lang={lang} u={u} name={guest} setName={setGuest} onAnother={takeCall}/>}
     </main>
-    <dialog ref={dialog} onClose={resume} aria-labelledby="leave-title" aria-describedby="leave-text">
+    <dialog ref={dialog} onClose={()=>{resume();drill.current?.release?.()}} aria-labelledby="leave-title" aria-describedby="leave-text">
       <p className="banner">{u.practice}</p>
       <h2 id="leave-title">{u.leaveTitle}</h2><p id="leave-text">{u.leaveText}</p>
       <button className="primary" onClick={()=>dialog.current.close()}>{u.stay}</button>

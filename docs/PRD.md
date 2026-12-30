@@ -13,6 +13,15 @@ Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios,
 ## Flow
 Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. During a call the logo, Back, Home, Esc and the browser's back button ask "Stop this call?"; there you can also change the last answer, which removes its points. Hang up never asks.
 
+## Live AI call (electricity scam only, for now)
+Setup (warning, privacy note, level) -> microphone permission, or type -> ringing -> up to 8 turns -> result.
+- Loop: caller speaks -> microphone opens -> user speaks -> Sarvam turns it into text -> Gemini names the reply and writes the caller's next words -> Sarvam speaks them. The microphone is never open while the caller speaks, and is released after every reply.
+- The app controls the stages (PLAN in src/lib/call.js), the score and the end. Gemini returns only user_intent, caller_line, tactic and suggested_replies.
+- Listening ends after 1.8 seconds of silence, 9 seconds without speech, or 20 seconds. Not heard or unclear: ask once more, then buttons or typing. Never scored.
+- AI slower than 6 seconds: the caller uses a script line. Voice failing: the phone's voice, then "Tap to hear".
+- Names, and numbers in digits or words, are removed before Gemini. Recordings and words are never saved or logged.
+- Server functions: api/live.js, api/listen.js, api/say.js. Requests per visitor are limited, and only lines our server wrote can be spoken.
+
 ## Rules
 - Guest only: no login or accounts. Every practice starts fresh.
 - Calls are longer, natural conversations. The caller opens by name (an optional guest nickname, kept in memory and shown only in captions; never saved, spoken in audio or sent) ("Hello, is this ...?") because real scammers often know it.
@@ -51,4 +60,4 @@ Real calls or SMS, accounts, database, scam detection.
 Illustrations: unDraw (undraw.co).
 
 ## Voices
-Sarvam Bulbul v3. Run `npm run voices` once; MP3s are saved in public/audio and committed. No Sarvam key is needed on the live site. AI replies use the browser voice, which may lack Hindi or Kannada on some devices. Have Hindi and Kannada text checked by a fluent speaker.
+Sarvam Bulbul v3. Run `npm run voices` once; MP3s are saved in public/audio and committed. The scripted calls need no Sarvam key on the live site; the live AI call does (SARVAM_API_KEY). AI replies use the browser voice, which may lack Hindi or Kannada on some devices. Have Hindi and Kannada text checked by a fluent speaker.

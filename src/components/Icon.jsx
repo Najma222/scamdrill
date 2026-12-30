@@ -11,6 +11,8 @@ const paths={
  mute:<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>,
  replay:<path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/>,
  type:<path d="M4 20h16M6 16l1-4L16 3l3 3-9 9z"/>,
+ mic:<path d="M12 3a3 3 0 013 3v6a3 3 0 01-6 0V6a3 3 0 013-3zM5 11.500a7 7 0 0014 0M12 18.500V22M8.500 22h7"/>,
+ wait:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/></>,
  // Home list, named after the call ids
  ration:<path d="M3 11h18a9 9 0 01-18 0zM8 21h8M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>,
  police:<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9M8 5.300l8 4.500"/>,

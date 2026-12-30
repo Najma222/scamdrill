@@ -63,7 +63,7 @@ flowchart LR
 | Part | Used for |
 | --- | --- |
 | **React and Vite** | The app |
-| **[Sarvam AI](https://www.sarvam.ai/)** (Bulbul v3 text-to-speech) | Natural caller voices in English, Hindi and Kannada. They are made once and saved as MP3s, so the live site needs no Sarvam key |
+| **[Sarvam AI](https://www.sarvam.ai/)** (Bulbul v3 text-to-speech) | Natural caller voices in English, Hindi and Kannada. They are made once and saved as MP3s, so scripted calls need no Sarvam key. The live AI call also uses Sarvam to hear the user (Saaras v4) and to speak |
 | **[Google Gemini](https://ai.google.dev/)** | Names the kind of an optional typed reply (refuse, question, vague, agree or share). The score itself is worked out by code |
 | **One Vercel function** (`api/chat.js`) | Keeps the Gemini key off the browser |
 
