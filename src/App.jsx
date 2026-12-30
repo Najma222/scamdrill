@@ -71,7 +71,7 @@ export default function App(){
       : <p className="banner">{u.practice}</p>}
     {(canBack || screen==='home') && <nav>{canBack ? <><button className="small" onClick={back}><Icon name="back"/>{u.back}</button>
       <button className="small" onClick={home}><Icon name="home"/>{u.home}</button></>
-      : <><b className="brand">ScamDrill</b><button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button></>}</nav>}</header>
+      : <><b className="brand"><img src="/logo.svg" alt="" width="32" height="32"/>ScamDrill</b><button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button></>}</nav>}</header>
     <main key={screen}>
       {screen==='lang' && <section className="pad sheet">
         <h1 tabIndex="-1" data-focus>{firstRun ? LANGS.map(([c])=><span key={c} lang={c}>{PICK[c]}</span>) : PICK[lang]}</h1>
@@ -85,8 +85,10 @@ export default function App(){
           <div><h1 tabIndex="-1" data-focus>{u.heroTitle}</h1><p>{u.heroText}</p></div>
           <button className="take" onClick={takeCall}><Icon name="phone"/>{u.take}</button></section>
         <section className="pad choose"><h2>{u.or}</h2>
-          <ul>{calls.map(c=><li key={c.id}><button className="row" onClick={()=>open(c,false)}>
-            <span><b>{c.title[lang]}</b><span className="about">{c.about[lang]}</span><span>{u.call.levels[c.level][0]} · {u.call.length}</span></span><Icon name="next"/></button></li>)}</ul></section></>}
+          <ul>{calls.map(c=><li key={c.id}><button className={'card '+c.id} onClick={()=>open(c,false)}>
+            <span className="tint" aria-hidden="true"/><span className="type"><Icon name={c.id}/></span>
+            <b>{c.title[lang]}</b><span className="level">{u.call.levels[c.level][0]}</span>
+            <q>{c.hook[lang]}</q><span className="answer"><Icon name="phone"/>{u.answerThis}</span></button></li>)}</ul></section></>}
 
       {screen==='intro' && <section className="pad sheet">
         <h1 tabIndex="-1" data-focus>{u.introTitle}</h1>

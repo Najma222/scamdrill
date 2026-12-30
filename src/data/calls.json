@@ -1,5 +1,6 @@
 [
 {"id":"ration",
+"hook":{"en":"Three months of extra rice and 2,000 rupees are waiting on your card.","hi":"आपके कार्ड पर तीन महीने का अतिरिक्त चावल और 2,000 रुपये रुके हुए हैं।","kn":"ನಿಮ್ಮ ಕಾರ್ಡ್‌ಗೆ ಮೂರು ತಿಂಗಳ ಹೆಚ್ಚುವರಿ ಅಕ್ಕಿ ಮತ್ತು 2,000 ರೂಪಾಯಿ ಬಾಕಿ ಇದೆ."},
 "kind":"call",
 "genuine":false,
 "start":"open",
@@ -73,6 +74,7 @@
 "level":"easy"},
 
 {"id":"police",
+"hook":{"en":"A parcel with illegal items is in your name.","hi":"आपके नाम के पार्सल में गैरकानूनी सामान मिला है।","kn":"ನಿಮ್ಮ ಹೆಸರಿನ ಪಾರ್ಸೆಲ್‌ನಲ್ಲಿ ಅಕ್ರಮ ವಸ್ತುಗಳಿವೆ."},
 "kind":"call",
 "genuine":false,
 "level":"medium",
@@ -110,6 +112,7 @@
 }},
 
 {"id":"kyc",
+"hook":{"en":"Your account will be blocked today.","hi":"आज खाता बंद हो जाएगा।","kn":"ಇಂದು ಖಾತೆ ಬ್ಲಾಕ್ ಆಗುತ್ತದೆ."},
 "kind":"call",
 "genuine":false,
 "level":"easy",
@@ -148,6 +151,7 @@
 }},
 
 {"id":"upi",
+"hook":{"en":"My shop money came to your UPI by mistake.","hi":"मेरी दुकान के पैसे गलती से आपके UPI पर आ गए।","kn":"ನನ್ನ ಅಂಗಡಿಯ ಹಣ ತಪ್ಪಾಗಿ ನಿಮ್ಮ UPI ಗೆ ಬಂದಿದೆ."},
 "kind":"call",
 "genuine":false,
 "level":"easy",
@@ -185,6 +189,7 @@
 }},
 
 {"id":"power",
+"hook":{"en":"Your power will be cut tonight at nine thirty.","hi":"आज रात साढ़े नौ बजे बिजली कट जाएगी।","kn":"ಇಂದು ರಾತ್ರಿ ಒಂಬತ್ತೂವರೆಗೆ ವಿದ್ಯುತ್ ಕಡಿತವಾಗುತ್ತದೆ."},
 "kind":"call",
 "genuine":false,
 "level":"medium",
@@ -222,6 +227,7 @@
 }},
 
 {"id":"job",
+"hook":{"en":"Work from home, two hours a day, 35,000 rupees a month.","hi":"घर से काम, रोज़ दो घंटे, महीने के 35,000 रुपये।","kn":"ಮನೆಯಿಂದಲೇ ಕೆಲಸ, ದಿನಕ್ಕೆ ಎರಡು ಗಂಟೆ, ತಿಂಗಳಿಗೆ 35,000 ರೂಪಾಯಿ."},
 "kind":"call",
 "genuine":false,
 "level":"tricky",

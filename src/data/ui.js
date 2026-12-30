@@ -123,7 +123,8 @@ export const UI={
    "A surprise call",
    "You will find out who it is when you answer."
   ],
-  "another": "Take a different call"
+  "another": "Take a different call",
+  "answerThis": "Answer this call"
  },
  "hi": {
   "practice": "सिर्फ़ अभ्यास",
@@ -246,7 +247,8 @@ export const UI={
    "अचानक आई कॉल",
    "कौन है, यह कॉल उठाने पर पता चलेगा।"
   ],
-  "another": "कोई दूसरी कॉल लें"
+  "another": "कोई दूसरी कॉल लें",
+  "answerThis": "यह कॉल उठाएँ"
  },
  "kn": {
   "practice": "ಕೇವಲ ಅಭ್ಯಾಸ",
@@ -369,6 +371,7 @@ export const UI={
    "ಅನಿರೀಕ್ಷಿತ ಕರೆ",
    "ಯಾರೆಂದು ಕರೆ ಸ್ವೀಕರಿಸಿದಾಗ ತಿಳಿಯುತ್ತದೆ."
   ],
-  "another": "ಬೇರೆ ಕರೆ ಸ್ವೀಕರಿಸಿ"
+  "another": "ಬೇರೆ ಕರೆ ಸ್ವೀಕರಿಸಿ",
+  "answerThis": "ಈ ಕರೆ ಸ್ವೀಕರಿಸಿ"
  }
 }

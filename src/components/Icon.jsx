@@ -11,6 +11,13 @@ const paths={
  mute:<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM16 9.500l5 5M21 9.500l-5 5"/>,
  replay:<path d="M4 12a8 8 0 108-8H7M10 1L7 4l3 3"/>,
  type:<path d="M4 20h16M6 16l1-4L16 3l3 3-9 9z"/>,
+ // Home list, named after the call ids
+ ration:<path d="M3 11h18a9 9 0 01-18 0zM8 21h8M9 7c0-2 2-2 2-4M14 7c0-2 2-2 2-4"/>,
+ police:<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9zM4 7.500l8 4.500 8-4.500M12 12v9M8 5.300l8 4.500"/>,
+ kyc:<path d="M3 9l9-5 9 5zM5 9v8M10 9v8M14 9v8M19 9v8M3 20h18"/>,
+ upi:<path d="M7 5h10M7 9h10M7 5h3c5 0 5 8 0 8H7l7 7"/>,
+ power:<path d="M13 2L5 14h6l-1 8 9-13h-6z"/>,
+ job:<path d="M3 8h18v11H3zM9 8V5h6v3M3 13h18M12 12v2"/>,
  check:<path d="M5 12.500l4.500 4.500L19 7.500"/>,
  sound:<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/>}
 export default function Icon({name}){

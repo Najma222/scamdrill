@@ -14,6 +14,9 @@ for(const c of calls){
     for(const k in o) walk(o[k],`${p}.${k}`) }
   walk(c,c.id)
   if(!['easy','medium','tricky'].includes(c.level)) bad.push(`${c.id}: needs a level`)
+  for(const l of ['en','hi','kn']){ // the quote on the Home card must come from the script
+    const said=c.hook?.[l]?.toLowerCase().replace(/[.।!?]$/,'')
+    if(!said || !Object.values(c.turns).some(t=>t.lines.some(x=>x[l].toLowerCase().includes(said)))) bad.push(`${c.id}: hook.${l} is not a line from this call`) }
   const lengths=[]
   const go=(id,n,seen)=>{ const t=c.turns[id]
     if(!t) return bad.push(`${c.id}: no turn "${id}"`)
