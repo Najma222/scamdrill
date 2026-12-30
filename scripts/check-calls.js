@@ -1,6 +1,8 @@
 // npm run check:calls - every line in 3 languages, every path 6 to 8 turns, no real-looking numbers.
 import fs from 'node:fs'
-const calls=JSON.parse(fs.readFileSync('src/data/calls.json','utf8')), bad=[]
+import {resolveCalls} from '../src/lib/call.js'
+const read=f=>JSON.parse(fs.readFileSync(f,'utf8'))
+const calls=resolveCalls(read('src/data/calls.json'),read('src/data/parts.json')), bad=[]
 const tactics=['familiarity','urgency','fear','reward','secrecy']
 for(const c of calls){
   const walk=(o,p)=>{ if(!o || typeof o!=='object') return
@@ -9,6 +11,7 @@ for(const c of calls){
       if(/https?:|www\./i.test(o[l]||'')) bad.push(`${p}.${l}: contains a link`) }
     for(const k in o) walk(o[k],`${p}.${k}`) }
   walk(c,c.id)
+  if(!['easy','medium','tricky'].includes(c.level)) bad.push(`${c.id}: needs a level`)
   const lengths=[]
   const go=(id,n,seen)=>{ const t=c.turns[id]
     if(!t) return bad.push(`${c.id}: no turn "${id}"`)

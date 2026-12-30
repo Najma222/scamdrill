@@ -7,10 +7,11 @@ Elderly people and others new to digital scams practise responding safely.
 Round 2: 29 Dec 11:59 PM. Round 3: 30 Dec to 1 Jan (GitHub, live link, video), only if shortlisted.
 
 ## Already in the starter
-Home, three drills, shuffled choices, score, warning signs, voice button, typed AI reply with fallback, unDraw art. English, Hindi and Kannada.
+Home with "Take a call" (never the last call again), six full calls of 6 to 8 turns, guest name, three levels, random lines and shuffled choices, score ring, trap and tricks on the result, typed AI reply with button fallback. English, Hindi and Kannada. Light and dark.
+Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios, result timeline, passport stamps.
 
 ## Flow
-Language (first visit) -> home -> intro -> drill step (message, voice, 3 choices or typed reply) -> next step -> result -> home. Back undoes the last choice and its points.
+Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. Back undoes the last choice and its points.
 
 ## Rules
 - Guest only: no login or accounts. Every practice starts fresh.

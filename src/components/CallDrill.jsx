@@ -1,6 +1,7 @@
 import {useEffect,useImperativeHandle,useRef,useState} from 'react'
 import {score} from '../lib/score.js'
 import {audioFile,caption,makeRun,redact,spoken} from '../lib/call.js'
+import {speak,stop} from '../lib/voice.js'
 import Icon from './Icon.jsx'
 
 function Timer({since}){
@@ -11,10 +12,11 @@ function Timer({since}){
 }
 
 // phase: name -> ring -> talk (choice, then feedback) -> end
-export default function CallDrill({call,lang,u,name,setName,speak,stop,onHome,control}){
+export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
   const c=u.call
-  const [phase,setPhase]=useState('name'), [level,setLevel]=useState('easy'), [run,setRun]=useState(null)
+  const [phase,setPhase]=useState('name'), [level,setLevel]=useState(call.level), [run,setRun]=useState(null)
   const [picks,setPicks]=useState([]), [feedback,setFeedback]=useState(false), [since,setSince]=useState(0)
+  const [speaking,setSpeaking]=useState(false)
   const [sound,setSound]=useState(true), [badName,setBadName]=useState(false)
   const [text,setText]=useState(''), [busy,setBusy]=useState(false), [off,setOff]=useState(false), [empty,setEmpty]=useState(false)
   const request=useRef(null), nameInput=useRef(null), replyInput=useRef(null)
@@ -22,7 +24,8 @@ export default function CallDrill({call,lang,u,name,setName,speak,stop,onHome,co
   const last=picks[picks.length-1], guest=name.trim()
   const id=feedback ? last.turn : (last?.to || call.start), turn=call.turns[id]
   const line=run && turn.lines[run[id].line]
-  const say=(tid=id,r=run)=>{ const l=call.turns[tid].lines[r[tid].line]; speak(spoken(l,lang,call),lang,`/audio/${audioFile(call,tid,r[tid].line,lang)}`) }
+  const say=(tid=id,r=run)=>{ const l=call.turns[tid].lines[r[tid].line]
+    speak(spoken(l,lang,call),lang,`/audio/${audioFile(call,tid,r[tid].line,lang)}`,()=>setSpeaking(false)); setSpeaking(true) }
   const cancel=()=>{request.current?.abort();request.current=null;setBusy(false)}
   const clear=()=>{cancel();setText('');setEmpty(false)}
 
@@ -52,7 +55,7 @@ export default function CallDrill({call,lang,u,name,setName,speak,stop,onHome,co
     key:k=>{ if(phase!=='talk') return
       if(k==='r') say()
       else if(!feedback && !busy && ['1','2','3'].includes(k)) choose(run[id].order[k-1]) }}))
-  useEffect(()=>()=>request.current?.abort(),[])
+  useEffect(()=>()=>{request.current?.abort();stop()},[])
 
   const first=useRef(true)
   useEffect(()=>{ if(first.current){ first.current=false; return }
@@ -77,69 +80,69 @@ export default function CallDrill({call,lang,u,name,setName,speak,stop,onHome,co
     clearTimeout(timer)
   }
 
-  if(phase==='name') return <form onSubmit={toRing} noValidate>
+  if(phase==='name') return <form className="pad" onSubmit={toRing} noValidate>
     <h1 tabIndex="-1" data-focus>{c.setup}</h1>
-    <label htmlFor="guest">{c.name}</label><p id="guest-hint">{c.nameHint}</p>
-    {badName && <p id="guest-error" className="error" role="alert"><b aria-hidden="true">! </b>{c.nameBad}</p>}
+    <label htmlFor="guest">{c.name}</label><p id="guest-hint" className="hint">{c.nameHint}</p>
+    {badName && <p id="guest-error" className="error" role="alert"><Icon name="alert"/>{c.nameBad}</p>}
     <input id="guest" ref={nameInput} value={name} maxLength={20} autoComplete="off" spellCheck="false" aria-invalid={badName} aria-describedby={badName?'guest-hint guest-error':'guest-hint'} onChange={e=>{setName(e.target.value);setBadName(false)}}/>
     <fieldset><legend>{c.level}</legend>{['easy','medium','tricky'].map(l=><label key={l} className={level===l?'option on':'option'}>
       <input type="radio" name="level" checked={level===l} onChange={()=>setLevel(l)}/><span><b>{c.levels[l][0]}</b><span>{c.levels[l][1]}</span></span></label>)}</fieldset>
-    <button className="primary">{u.go}</button>
+    <button className="primary big">{u.go}</button>
     <button type="button" onClick={()=>{setName('');setBadName(false);ring()}}>{c.skip}</button>
   </form>
 
-  if(phase==='ring') return <div className="phone-screen ringing">
-    <p>{c.incoming}</p>
-    <div className="avatar"><Icon name="person"/></div>
-    <h1 tabIndex="-1" data-focus>{c.unknown}</h1><p>XXXXX XX564</p>
-    <p>{c.ringHint}</p>
-    <div className="pair"><button className="decline" onClick={()=>quit('decline')}><Icon name="hangup"/>{c.decline}</button>
-      <button className="answer" onClick={answer}><Icon name="phone"/>{c.answer}</button></div>
-  </div>
+  if(phase==='ring') return <section className="block ringing">
+    <div className="who-calls"><p>{c.incoming}</p>
+      <div className="pulse"><Icon name="phone"/></div>
+      <h1 tabIndex="-1" data-focus>{c.unknown}</h1><p>XXXXX XX564</p><p className="wait">{c.ringHint}</p></div>
+    <div className="pair"><button className="red" onClick={()=>quit('decline')}><Icon name="hangup"/>{c.decline}</button>
+      <button className="invert" onClick={answer}><Icon name="phone"/>{c.answer}</button></div>
+  </section>
 
   if(phase==='end'){
     const trapped=picks.find(p=>p.trap), how=trapped?'trapped':last.type==='decline'?'decline':last.type==='hangup'?'hangup':'finished'
     const met=how==='decline' ? [] : [...new Set(picks.map(p=>p.turn))]
     const tactics=[...new Set(met.map(t=>call.turns[t].tactic))]
-    const trapTurn=met.find(t=>call.turns[t].stage==='trap')
+    const trapTurn=met.find(t=>call.turns[t].stage==='trap'), points=score(picks)
+    const quote=t=><blockquote>{caption(call.turns[t].lines[run[t].line],lang,call,guest)}</blockquote>
     return <>
-      <h1 tabIndex="-1" data-focus>{c.end[how][0]}</h1><p>{c.end[how][1]}</p>
-      <p className="card score"><b>{u.score}: {score(picks)}%</b></p>
-      <h2>{c.trapTitle}</h2>
-      <div className="card"><p>{call.trap[lang]}</p>{trapTurn ? <blockquote>{caption(call.turns[trapTurn].lines[run[trapTurn].line],lang,call,guest)}</blockquote> : <p><b>{c.before}</b></p>}</div>
-      {tactics.length>0 && <><h2>{c.tacticTitle}</h2>
-        {tactics.map(k=>{ const t=met.find(m=>call.turns[m].tactic===k); return <div className="card" key={k}><h3>{c.tactics[k]}</h3>
-          <blockquote>{caption(call.turns[t].lines[run[t].line],lang,call,guest)}</blockquote><p>{call.turns[t].sign[lang]}</p></div> })}</>}
-      <h2>{c.sayTitle}</h2><p className="card says"><b>{call.say[lang]}</b></p>
-      <p className="card">{u.help}</p>
-      <button className="primary" onClick={ring}>{c.retry}</button>
-      <button onClick={onHome}>{u.again}</button>
+      <section className="block result"><h1 tabIndex="-1" data-focus>{c.end[how][0]}</h1>
+        <div className="ring" role="img" aria-label={u.score+': '+points+'%'}><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><circle className="fill" cx="60" cy="60" r="52" pathLength="100" strokeDasharray={points+' 100'}/></svg><b aria-hidden="true">{points}%</b></div>
+        <p>{c.end[how][1]}</p></section>
+      <section className="pad">
+        <h2>{c.sayTitle}</h2><p className="say">{call.say[lang]}</p>
+        <h2>{c.trapTitle}</h2><p>{call.trap[lang]}</p>{trapTurn ? quote(trapTurn) : <p><b>{c.before}</b></p>}
+        {tactics.length>0 && <><h2>{c.tacticTitle}</h2>
+          <ul className="tactics">{tactics.map(k=>{ const t=met.find(m=>call.turns[m].tactic===k)
+            return <li key={k}><h3>{c.tactics[k]}</h3>{quote(t)}<p>{call.turns[t].sign[lang]}</p></li> })}</ul></>}
+        <p className="help">{u.help}</p>
+        <button className="primary big" onClick={ring}>{c.retry}</button>
+        <button onClick={onAnother}>{u.another}</button></section>
     </>
   }
 
   const mood=feedback && ['risky','unsure','safe'][last.points]
   return <>
-    <div className="phone-screen talking"><div className="avatar"><Icon name="person"/></div>
-      <div><h1>{c.unknown}</h1><p>{c.onCall} <Timer since={since}/></p></div></div>
-    <p className="card says" tabIndex="-1" data-focus><span className="who">{c.caller}</span>{caption(line,lang,call,guest)}</p>
-    {!feedback && level==='easy' && <p className="clue"><Icon name="eye"/><span><b>{c.clue}:</b> {turn.sign[lang]}</span></p>}
-    {feedback && <>
-      <p className="card mine"><span className="who">{c.you}</span>{last.typed || last.text[lang]}</p>
-      {last.ai && <p className="card says"><span className="who">{c.caller}</span>{last.ai.reply}</p>}
-      <div className={'card feedback '+mood} tabIndex="-1" data-focus><h2><Icon name={{safe:'check',unsure:'eye',risky:'alert'}[mood]}/>{c.moods[mood]}</h2>
-        <p>{last.ai && !last.trap ? last.ai.tip : last.feedback[lang]}</p></div>
-      <button className="primary" onClick={go}>{u.go}</button></>}
-    {!feedback && <>
-      <h2>{u.choose}</h2>
-      {run[id].order.map((x,i)=><button className="choice" key={x.type} disabled={busy} onClick={()=>choose(x)}><span className="num" aria-hidden="true">{i+1}</span><span>{x.text[lang]}</span></button>)}
-      <button className="decline" onClick={()=>quit('hangup')}><Icon name="hangup"/>{c.hangup}</button></>}
-    <div className="pair"><button onClick={()=>say()}><Icon name="sound"/>{c.replay}</button>
-      <button onClick={()=>{ if(sound) stop(); setSound(!sound) }}><Icon name={sound?'sound':'mute'}/>{sound?c.soundOff:c.soundOn}</button></div>
-    {!feedback && (off ? <p role="alert" className="card">{u.off}</p>
-      : <form onSubmit={send} noValidate>
-        <label htmlFor="reply">{u.type}</label><p id="reply-hint">{u.typeHint}</p>
-        {empty && <p id="reply-error" className="error" role="alert"><b aria-hidden="true">! </b>{u.typeEmpty}</p>}
-        <input id="reply" ref={replyInput} value={text} maxLength={200} autoComplete="off" readOnly={busy} aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{setText(e.target.value);setEmpty(false)}}/>
-        <button aria-disabled={busy}>{busy?u.wait:u.send}</button></form>)}
+    <section className="pad caller"><h1 className="bar"><span>{c.onCall}</span><Timer since={since}/></h1>
+      <p className={speaking?'status live':'status'}>{speaking && <span className="bars" aria-hidden="true"><i/><i/><i/><i/><i/></span>}{speaking?c.speaking:c.caller}</p>
+      <p className={feedback?'caption past':'caption'} tabIndex="-1" data-focus>{caption(line,lang,call,guest)}</p>
+      {!feedback && level==='easy' && <p className="clue"><Icon name="eye"/><span><b>{c.clue}:</b> {turn.sign[lang]}</span></p>}
+      <div className="pair"><button onClick={()=>say()}><Icon name="replay"/>{c.replay}</button>
+        <button onClick={()=>{ if(sound) stop(); setSound(!sound) }}><Icon name={sound?'mute':'sound'}/>{sound?c.soundOff:c.soundOn}</button></div></section>
+    {feedback ? <section className={'pad after '+mood}>
+        <p className="mine"><span>{c.you}</span>{last.typed || last.text[lang]}</p>
+        {last.ai && <p className="theirs"><span>{c.caller}</span>{last.ai.reply}</p>}
+        <div className="feedback" tabIndex="-1" data-focus><h2><Icon name={{safe:'check',unsure:'eye',risky:'alert'}[mood]}/>{c.moods[mood]}</h2>
+          <p>{last.ai && !last.trap ? last.ai.tip : last.feedback[lang]}</p></div>
+        <button className="primary big" onClick={go}>{u.go}</button></section>
+      : <><section className="block turn"><h2>{c.say}</h2>
+          {run[id].order.map((x,i)=><button className="choice" key={x.type} disabled={busy} onClick={()=>choose(x)}><span className="num" aria-hidden="true">{i+1}</span><span>{x.text[lang]}</span></button>)}
+          {off ? <p role="alert" className="off">{u.off}</p>
+            : <details key={id}><summary><Icon name="type"/>{c.type}</summary><form onSubmit={send} noValidate>
+              <label htmlFor="reply">{c.you}</label><p id="reply-hint" className="hint">{u.typeHint}</p>
+              {empty && <p id="reply-error" className="error" role="alert"><Icon name="alert"/>{u.typeEmpty}</p>}
+              <input id="reply" ref={replyInput} value={text} maxLength={200} autoComplete="off" readOnly={busy} aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{setText(e.target.value);setEmpty(false)}}/>
+              <button className="invert" aria-disabled={busy}>{busy?u.wait:u.send}</button></form></details>}</section>
+        <div className="hang"><button className="red" onClick={()=>quit('hangup')}><Icon name="hangup"/>{c.hangup}</button></div></>}
   </>
 }

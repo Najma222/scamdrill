@@ -5,7 +5,15 @@ const spaced = t => t.replace(/X{2,}(\d+)/g,(_,d)=>[...d].join(' '))
 export const caption = (text,lang,call,name) => text[lang].replaceAll('{name}',()=>name||call.nobody[lang])
 // Spoken text. Never contains the guest name.
 export const spoken = (text,lang,call) => spaced(text[lang].replaceAll('{name}',()=>call.nobody[lang]))
-export const audioFile = (call,turn,line,lang) => `${call.id}-${turn}-${line}-${lang}.mp3`
+// A line may name a shared or older recording; otherwise its place in the call names the file.
+export const audioFile = (call,turn,line,lang) => `${call.turns[turn].lines[line].audio||`${call.id}-${turn}-${line}`}-${lang}.mp3`
+
+// Calls are built from shared parts. A turn with "use" takes that part's sign, choices and lines, then its own values win.
+export const resolveCalls = (calls,parts) => calls.map(c=>({nobody:parts.nobody,...c,turns:Object.fromEntries(Object.entries(c.turns).map(([id,{use,to,...own}])=>{
+  if(!use) return [id,own]
+  const part=parts.turns[use]
+  return [id,{...part,...own,choices:part.choices.map(x=>({...x,to:x.trap?null:to[x.type]}))}]
+}))}))
 
 const shuffle = a => { const b=[...a]; for(let i=b.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]] } return b }
 

@@ -1,13 +1,15 @@
-import drills from '../src/data/scenarios.json' with { type: 'json' }
-import calls from '../src/data/calls.json' with { type: 'json' }
+import raw from '../src/data/calls.json' with { type: 'json' }
+import parts from '../src/data/parts.json' with { type: 'json' }
+import {resolveCalls} from '../src/lib/call.js'
 
-// Longer calls use named turns with several lines; the first drills use numbered steps.
+const calls=resolveCalls(raw,parts)
 function findStep(id,stepId,line){
   const call=calls.find(c=>c.id===id)
-  if(!call) return drills.find(d=>d.id===id)?.steps[stepId]
-  const turn=Object.hasOwn(call.turns,stepId) && call.turns[stepId], said=turn && turn.lines[line]
+  const turn=call && Object.hasOwn(call.turns,stepId) && call.turns[stepId], said=turn && turn.lines[line]
   return said && {scammer:{en:said.en.replaceAll('{name}',call.nobody.en)},redFlag:turn.sign}
 }
+
+const FORMAT={type:'OBJECT',required:['verdict','reply','tip'],properties:{verdict:{type:'STRING',enum:['safe','unsure','risky']},reply:{type:'STRING'},tip:{type:'STRING'}}}
 
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).end()
@@ -23,7 +25,7 @@ Return JSON {"verdict":"safe"|"unsure"|"risky","reply":"under 40 words","tip":"s
   try{
     const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.GEMINI_MODEL||'gemini-3.8-flash'}:generateContent`,{
       method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':process.env.GEMINI_API_KEY},
-      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:safeText}]}],generationConfig:{responseMimeType:'application/json'}})})
+      body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:[{role:'user',parts:[{text:safeText}]}],generationConfig:{responseMimeType:'application/json',responseSchema:FORMAT}})})
     if(!r.ok) throw new Error(`Gemini ${r.status}`)
     const out=JSON.parse((await r.json()).candidates[0].content.parts[0].text)
     if(!['safe','unsure','risky'].includes(out.verdict)) throw new Error('bad verdict')
