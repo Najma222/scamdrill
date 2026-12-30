@@ -12,13 +12,18 @@ if(!process.argv.includes('--yes')) console.log('Nothing was sent. To make them:
 else{
   const key=process.env.SARVAM_API_KEY
   if(!key) throw new Error('Add SARVAM_API_KEY to .env')
-  for(const {file,lang,text} of todo){
+  // Three at a time, under 100 a minute, because Sarvam limits how fast we may ask. Files already made are skipped next time, so stopping never pays twice.
+  const queue=[...todo], work=async()=>{ for(let job;job=queue.shift();){ const {file,lang,text}=job, pause=new Promise(r=>setTimeout(r,1900))
     const r=await fetch('https://api.sarvam.ai/text-to-speech',{method:'POST',
       headers:{'Content-Type':'application/json','api-subscription-key':key},
       body:JSON.stringify({text,language_code:`${lang}-IN`,model:'bulbul:v3',
         speaker:process.env.SARVAM_SPEAKER||'shubh',output_audio_codec:'mp3'})})
-    if(!r.ok) throw new Error(`${r.status} ${await r.text()}`)
+    if(!r.ok){ queue.length=0; throw new Error(`${file}: ${r.status} ${await r.text()}`) }
     fs.writeFileSync('public/audio/'+file,Buffer.from((await r.json()).audios[0],'base64'))
     console.log('saved',file)
-  }
+    await pause
+  } }
+  const done=await Promise.allSettled(Array.from({length:3},work)), failed=done.filter(d=>d.status==='rejected')
+  for(const f of failed) console.error(f.reason.message)
+  if(failed.length) process.exit(1)
 }
