@@ -3,6 +3,7 @@ import {kindOf,review} from '../lib/score.js'
 import {lastScore,saveScore} from '../lib/history.js'
 import {audioFile,caption,makeRun,redact,spoken} from '../lib/call.js'
 import {speak,stop,unlock} from '../lib/voice.js'
+import {focusField,show} from '../lib/viewport.js'
 import Icon from './Icon.jsx'
 
 const moods=['risky','unsure','safe'], moodIcon={safe:'check',unsure:'eye',risky:'alert'}
@@ -71,6 +72,9 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
     window.scrollTo(0,0)
     ;document.querySelector('.talk')?.scrollTo(0,0)
     ;[...document.querySelectorAll('[data-focus]')].pop()?.focus({preventScroll:true}) },[phase,picks.length,feedback])
+
+  // A message above the box must not push it out of view while someone is typing.
+  useEffect(()=>{ if((off || empty) && document.activeElement===replyInput.current) show(replyInput.current) },[off,empty])
 
   async function send(e){
     e.preventDefault()
@@ -164,10 +168,10 @@ export default function CallDrill({call,lang,u,name,setName,onAnother,control}){
         : <section className="block turn" onPointerMove={e=>{ if(e.pointerType==='mouse' && (e.movementX||e.movementY)) e.currentTarget.classList.add('moved') }}><h2>{c.say}</h2>
             {run[id].order.map((x,i)=><button className="choice" key={x.type} disabled={busy} onClick={()=>choose(x)}><span className="num" aria-hidden="true">{i+1}</span><span>{x.text[lang]}</span></button>)}
             {off && <p role="alert" className="off">{off}</p>}
-            <details key={id}><summary><Icon name="type"/>{c.type}</summary><form onSubmit={send} noValidate>
+            <details key={id}><summary onClick={e=>{ const box=e.currentTarget.parentElement; if(!box.open){ e.preventDefault(); box.open=true; focusField(replyInput.current) } }}><Icon name="type"/>{c.type}</summary><form onSubmit={send} noValidate>
                 <label htmlFor="reply">{c.you}</label><p id="reply-hint" className="hint">{u.typeHint}</p>
                 {empty && <p id="reply-error" className="error" role="alert"><Icon name="alert"/>{u.typeEmpty}</p>}
-                <div className="reply-row"><input id="reply" ref={replyInput} value={text} maxLength={200} autoComplete="off" readOnly={busy} aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{setText(e.target.value);setEmpty(false)}}/>
+                <div className="reply-row"><input id="reply" type="text" ref={replyInput} value={text} maxLength={200} autoComplete="off" enterKeyHint="send" aria-invalid={empty} aria-describedby={empty?'reply-hint reply-error':'reply-hint'} onChange={e=>{setText(e.target.value);setEmpty(false)}}/>
                 <button className="invert" aria-disabled={busy} onMouseDown={e=>e.preventDefault()}>{busy?u.wait:u.send}</button></div></form></details>
             <p className="keys">{c.keys}</p></section>}
     </div>
