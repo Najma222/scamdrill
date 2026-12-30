@@ -4,7 +4,7 @@ import parts from './data/parts.json'
 import {LANGS,UI} from './data/ui.js'
 import {resolveCalls} from './lib/call.js'
 import {loadLang,saveLang} from './lib/lang.js'
-import {stop} from './lib/voice.js'
+import {pause,resume,stop} from './lib/voice.js'
 import Icon from './components/Icon.jsx'
 import CallDrill from './components/CallDrill.jsx'
 
@@ -17,7 +17,7 @@ export default function App(){
   // screen: lang -> home -> intro -> call
   const [screen,setScreen]=useState(saved?'home':'lang'), [firstRun,setFirstRun]=useState(!saved)
   const [call,setCall]=useState(null), [surprise,setSurprise]=useState(false)
-  const [guest,setGuest]=useState('') // memory only, never saved or sent
+  const [guest,setGuest]=useState(''), [canUndo,setCanUndo]=useState(false) // guest: memory only, never saved or sent
   const drill=useRef(null), dialog=useRef(null), lastId=useRef(null)
   const canBack=screen==='intro' || screen==='call' || (screen==='lang' && !firstRun)
 
@@ -25,10 +25,13 @@ export default function App(){
   const open=(c,isSurprise)=>{stop();setCall(c);setSurprise(isSurprise);setScreen('intro')}
   const takeCall=()=>{const left=calls.filter(c=>c.id!==lastId.current);open(left[Math.floor(Math.random()*left.length)],true)}
   const start=()=>{lastId.current=call.id;setScreen('call')}
-  const goHome=()=>{stop();setCall(null);setScreen('home')}
-  const home=()=>{ if(screen==='call' && drill.current.hasProgress()){ stop(); dialog.current.showModal() } else goHome() }
+  const goHome=()=>{stop();setCall(null);setFirstRun(false);setScreen('home')}
+  // Leaving a call that is under way always asks first. The caller waits meanwhile.
+  const ask=()=>{ pause(); setCanUndo(drill.current.canUndo()); dialog.current.showModal() }
+  const active=()=>screen==='call' && drill.current.active()
+  const home=()=>active() ? ask() : goHome()
   // One Back for the button, Esc and the phone's own back button.
-  const back=()=>{ if(screen!=='call') goHome(); else if(!drill.current.back()) setScreen('intro') }
+  const back=()=>{ if(active()) ask(); else if(screen!=='call') goHome(); else if(!drill.current.back()) setScreen('intro') }
 
   useEffect(()=>{document.documentElement.lang=lang},[lang])
 
@@ -45,7 +48,7 @@ export default function App(){
     const key=e=>{
       if(e.defaultPrevented || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return
       if(dialog.current?.open || e.target.closest?.('input,textarea,select')) return
-      if(e.key==='Escape' && canBack) back()
+      if(e.key==='Escape' && canBack){ e.preventDefault(); back() } // or this same press would close the question again
       else if(screen==='call') drill.current.key(e.key.toLowerCase())
     }
     window.addEventListener('keydown',key)
@@ -69,9 +72,10 @@ export default function App(){
     <header>{firstRun
       ? <p className="banner all"><span lang="en">PRACTICE ONLY</span> <span lang="hi">सिर्फ़ अभ्यास</span> <span lang="kn">ಕೇವಲ ಅಭ್ಯಾಸ</span></p>
       : <p className="banner">{u.practice}</p>}
-    {(canBack || screen==='home') && <nav>{canBack ? <><button className="small" onClick={back}><Icon name="back"/>{u.back}</button>
-      <button className="small" onClick={home}><Icon name="home"/>{u.home}</button></>
-      : <><b className="brand"><img src="/logo.svg" alt="" width="32" height="32"/>ScamDrill</b><button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button></>}</nav>}</header>
+    <nav><button className="brand" aria-label={'ScamDrill, '+u.home} onClick={home}><img src="/logo.svg" alt="" width="32" height="32"/>ScamDrill</button>
+      <div className="tools">{canBack && <><button className="small" onClick={back}><Icon name="back"/>{u.back}</button>
+        <button className="small" onClick={home}><Icon name="home"/>{u.home}</button></>}
+        {screen==='home' && <button className="small" onClick={()=>setScreen('lang')}><Icon name="globe"/>{u.language}</button>}</div></nav></header>
     <main key={screen}>
       {screen==='lang' && <section className="pad sheet">
         <h1 tabIndex="-1" data-focus>{firstRun ? LANGS.map(([c])=><span key={c} lang={c}>{PICK[c]}</span>) : PICK[lang]}</h1>
@@ -98,11 +102,12 @@ export default function App(){
 
       {screen==='call' && <CallDrill control={drill} call={call} lang={lang} u={u} name={guest} setName={setGuest} onAnother={takeCall}/>}
     </main>
-    <dialog ref={dialog} aria-labelledby="leave-title" aria-describedby="leave-text">
+    <dialog ref={dialog} onClose={resume} aria-labelledby="leave-title" aria-describedby="leave-text">
       <p className="banner">{u.practice}</p>
       <h2 id="leave-title">{u.leaveTitle}</h2><p id="leave-text">{u.leaveText}</p>
       <button className="primary" onClick={()=>dialog.current.close()}>{u.stay}</button>
-      <button onClick={()=>{dialog.current.close();goHome()}}>{u.leave}</button>
+      {canUndo && <button onClick={()=>{drill.current.back();dialog.current.close()}}>{u.undo}</button>}
+      <button className="red" onClick={()=>{goHome();dialog.current.close()}}>{u.leave}</button>
     </dialog>
   </div>
 }

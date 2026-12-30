@@ -16,10 +16,10 @@ export const UI={
    "You can go back and change an answer."
   ],
   "start": "Start",
-  "leaveTitle": "Stop this practice?",
+  "leaveTitle": "Stop this call?",
   "leaveText": "Your answers so far will be cleared.",
-  "stay": "Keep practising",
-  "leave": "Stop and go home",
+  "stay": "Keep going",
+  "leave": "Stop call",
   "type": "Or type your reply",
   "typeHint": "Your words are sent to Google's AI. Don't type real details.",
   "typeEmpty": "Write a reply first, or choose a button above.",
@@ -80,7 +80,7 @@ export const UI={
     ],
     "finished": [
      "You did not fall for the trap",
-     "You gave the caller nothing. Next time you can hang up sooner."
+     "The caller got no code or money from you. Next time you can hang up sooner."
     ],
     "trapped": [
      "Let's try once more",
@@ -113,7 +113,26 @@ export const UI={
    "type": "Type a reply instead",
    "timeline": "How the call went",
    "hungup": "You hung up",
-   "keys": "Keyboard: 1, 2, 3 to reply. R to play again. Esc to go back."
+   "keys": "Keyboard: 1, 2, 3 to reply. R to play again. Esc to go back.",
+   "declined": "You declined the call",
+   "barsTitle": "How you did",
+   "bars": {
+    "calm": "Stayed calm under pressure",
+    "checked": "Checked for yourself",
+    "details": "Protected details",
+    "ended": "Ended the call in time"
+   },
+   "worst": "What cost you most",
+   "best": "Your best move",
+   "instead": "Safer to say:",
+   "better": "{n} points better than last time ({p}%)",
+   "same": "Same as last time ({p}%)",
+   "lower": "Last time you scored {p}%. Every try helps.",
+   "tapHear": "Tap to hear",
+   "unheard": {
+    "blocked": "The sound did not play. Tap the button, or read the words above.",
+    "novoice": "This phone has no voice for this language. Please read the words above."
+   }
   },
   "heroTitle": "Practise a scam call, safely",
   "heroText": "We pick one for you. Nothing is real.",
@@ -124,7 +143,9 @@ export const UI={
    "You will find out who it is when you answer."
   ],
   "another": "Take a different call",
-  "answerThis": "Answer this call"
+  "answerThis": "Answer this call",
+  "undo": "Change my last answer",
+  "unclear": "That was not clear, so it was not scored. Try again, or choose a reply above."
  },
  "hi": {
   "practice": "सिर्फ़ अभ्यास",
@@ -140,10 +161,10 @@ export const UI={
    "आप पीछे जाकर अपना जवाब बदल सकते हैं।"
   ],
   "start": "शुरू करें",
-  "leaveTitle": "अभ्यास बंद करें?",
+  "leaveTitle": "यह कॉल बंद करें?",
   "leaveText": "अब तक के आपके जवाब मिट जाएँगे।",
-  "stay": "अभ्यास जारी रखें",
-  "leave": "बंद करके होम पर जाएँ",
+  "stay": "जारी रखें",
+  "leave": "कॉल बंद करें",
   "type": "या अपना जवाब लिखें",
   "typeHint": "आपका लिखा जवाब Google के AI को भेजा जाता है। निजी जानकारी न लिखें।",
   "typeEmpty": "पहले जवाब लिखें, या ऊपर कोई बटन चुनें।",
@@ -204,7 +225,7 @@ export const UI={
     ],
     "finished": [
      "आप जाल में नहीं फँसे",
-     "आपने कॉलर को कुछ नहीं दिया। अगली बार फ़ोन और जल्दी काट सकते हैं।"
+     "फ़ोन करने वाले को आपसे न कोड मिला, न पैसे। अगली बार आप और जल्दी फ़ोन काट सकते हैं।"
     ],
     "trapped": [
      "चलिए, एक बार और कोशिश करें",
@@ -237,7 +258,26 @@ export const UI={
    "type": "लिखकर जवाब दें",
    "timeline": "कॉल कैसे चली",
    "hungup": "आपने फ़ोन काट दिया",
-   "keys": "कीबोर्ड: जवाब के लिए 1, 2, 3। फिर सुनने के लिए R। पीछे जाने के लिए Esc।"
+   "keys": "कीबोर्ड: जवाब के लिए 1, 2, 3। फिर सुनने के लिए R। पीछे जाने के लिए Esc।",
+   "declined": "आपने कॉल नहीं उठाई",
+   "barsTitle": "आपने कैसा किया",
+   "bars": {
+    "calm": "दबाव में शांत रहे",
+    "checked": "खुद जाँच की बात की",
+    "details": "अपनी जानकारी बचाई",
+    "ended": "समय पर कॉल खत्म की"
+   },
+   "worst": "सबसे ज़्यादा नुकसान यहाँ हुआ",
+   "best": "आपका सबसे अच्छा कदम",
+   "instead": "यह कहना ज़्यादा सुरक्षित है:",
+   "better": "पिछली बार ({p}%) से {n} अंक ज़्यादा",
+   "same": "पिछली बार जितना ही ({p}%)",
+   "lower": "पिछली बार आपको {p}% मिले थे। हर कोशिश काम आती है।",
+   "tapHear": "सुनने के लिए दबाएँ",
+   "unheard": {
+    "blocked": "आवाज़ नहीं चली। बटन दबाएँ, या ऊपर लिखे शब्द पढ़ें।",
+    "novoice": "इस फ़ोन में हिंदी आवाज़ नहीं है। कृपया ऊपर लिखे शब्द पढ़ें।"
+   }
   },
   "heroTitle": "ठगी वाली कॉल का सुरक्षित अभ्यास",
   "heroText": "कॉल हम चुनेंगे। कुछ भी असली नहीं है।",
@@ -248,7 +288,9 @@ export const UI={
    "कौन है, यह कॉल उठाने पर पता चलेगा।"
   ],
   "another": "कोई दूसरी कॉल लें",
-  "answerThis": "यह कॉल उठाएँ"
+  "answerThis": "यह कॉल उठाएँ",
+  "undo": "पिछला जवाब बदलें",
+  "unclear": "जवाब साफ़ नहीं था, इसलिए उसके अंक नहीं गिने गए। फिर से लिखें, या ऊपर से जवाब चुनें।"
  },
  "kn": {
   "practice": "ಕೇವಲ ಅಭ್ಯಾಸ",
@@ -264,10 +306,10 @@ export const UI={
    "ಹಿಂದೆ ಹೋಗಿ ನಿಮ್ಮ ಉತ್ತರವನ್ನು ಬದಲಾಯಿಸಬಹುದು."
   ],
   "start": "ಪ್ರಾರಂಭಿಸಿ",
-  "leaveTitle": "ಅಭ್ಯಾಸ ನಿಲ್ಲಿಸಬೇಕೇ?",
+  "leaveTitle": "ಈ ಕರೆ ನಿಲ್ಲಿಸಬೇಕೇ?",
   "leaveText": "ಇಲ್ಲಿಯವರೆಗಿನ ನಿಮ್ಮ ಉತ್ತರಗಳು ಅಳಿಸಿಹೋಗುತ್ತವೆ.",
-  "stay": "ಅಭ್ಯಾಸ ಮುಂದುವರಿಸಿ",
-  "leave": "ನಿಲ್ಲಿಸಿ ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ",
+  "stay": "ಮುಂದುವರಿಸಿ",
+  "leave": "ಕರೆ ನಿಲ್ಲಿಸಿ",
   "type": "ಅಥವಾ ನಿಮ್ಮ ಉತ್ತರ ಬರೆಯಿರಿ",
   "typeHint": "ನೀವು ಬರೆದದ್ದನ್ನು Google ನ AI ಗೆ ಕಳುಹಿಸಲಾಗುತ್ತದೆ. ವೈಯಕ್ತಿಕ ವಿವರ ಬರೆಯಬೇಡಿ.",
   "typeEmpty": "ಮೊದಲು ಉತ್ತರ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಬಟನ್ ಆಯ್ಕೆಮಾಡಿ.",
@@ -328,7 +370,7 @@ export const UI={
     ],
     "finished": [
      "ನೀವು ಬಲೆಗೆ ಬೀಳಲಿಲ್ಲ",
-     "ಅವರಿಗೆ ನೀವು ಏನನ್ನೂ ಕೊಡಲಿಲ್ಲ. ಮುಂದಿನ ಬಾರಿ ಇನ್ನೂ ಬೇಗ ಕರೆ ಮುಗಿಸಬಹುದು."
+     "ಕರೆ ಮಾಡಿದವರಿಗೆ ನಿಮ್ಮಿಂದ ಕೋಡ್ ಅಥವಾ ಹಣ ಸಿಗಲಿಲ್ಲ. ಮುಂದಿನ ಬಾರಿ ಇನ್ನೂ ಬೇಗ ಕರೆ ಕಟ್ ಮಾಡಬಹುದು."
     ],
     "trapped": [
      "ಇನ್ನೊಮ್ಮೆ ಪ್ರಯತ್ನಿಸೋಣ",
@@ -361,7 +403,26 @@ export const UI={
    "type": "ಬರೆದು ಉತ್ತರಿಸಿ",
    "timeline": "ಕರೆ ಹೇಗೆ ನಡೆಯಿತು",
    "hungup": "ನೀವು ಕರೆ ಮುಗಿಸಿದಿರಿ",
-   "keys": "ಕೀಬೋರ್ಡ್: ಉತ್ತರಿಸಲು 1, 2, 3. ಮತ್ತೆ ಕೇಳಲು R. ಹಿಂದೆ ಹೋಗಲು Esc."
+   "keys": "ಕೀಬೋರ್ಡ್: ಉತ್ತರಿಸಲು 1, 2, 3. ಮತ್ತೆ ಕೇಳಲು R. ಹಿಂದೆ ಹೋಗಲು Esc.",
+   "declined": "ನೀವು ಕರೆ ಸ್ವೀಕರಿಸಲಿಲ್ಲ",
+   "barsTitle": "ನೀವು ಹೇಗೆ ಮಾಡಿದಿರಿ",
+   "bars": {
+    "calm": "ಒತ್ತಡದಲ್ಲೂ ಶಾಂತವಾಗಿದ್ದಿರಿ",
+    "checked": "ನೀವೇ ಪರಿಶೀಲಿಸುವ ಮಾತಾಡಿದಿರಿ",
+    "details": "ವಿವರಗಳನ್ನು ಕಾಪಾಡಿದಿರಿ",
+    "ended": "ಸಮಯಕ್ಕೆ ಕರೆ ಮುಗಿಸಿದಿರಿ"
+   },
+   "worst": "ಹೆಚ್ಚು ಅಂಕ ಕಳೆದದ್ದು ಇಲ್ಲಿ",
+   "best": "ನಿಮ್ಮ ಅತ್ಯುತ್ತಮ ನಡೆ",
+   "instead": "ಹೀಗೆ ಹೇಳುವುದು ಹೆಚ್ಚು ಸುರಕ್ಷಿತ:",
+   "better": "ಕಳೆದ ಬಾರಿಗಿಂತ ({p}%) {n} ಅಂಕ ಹೆಚ್ಚು",
+   "same": "ಕಳೆದ ಬಾರಿಯಷ್ಟೇ ({p}%)",
+   "lower": "ಕಳೆದ ಬಾರಿ ನಿಮಗೆ {p}% ಸಿಕ್ಕಿತ್ತು. ಪ್ರತಿ ಪ್ರಯತ್ನವೂ ಸಹಾಯ ಮಾಡುತ್ತದೆ.",
+   "tapHear": "ಕೇಳಲು ಒತ್ತಿ",
+   "unheard": {
+    "blocked": "ಧ್ವನಿ ಬರಲಿಲ್ಲ. ಬಟನ್ ಒತ್ತಿ, ಅಥವಾ ಮೇಲಿನ ಮಾತುಗಳನ್ನು ಓದಿ.",
+    "novoice": "ಈ ಫೋನ್‌ನಲ್ಲಿ ಕನ್ನಡ ಧ್ವನಿ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಮೇಲಿನ ಮಾತುಗಳನ್ನು ಓದಿ."
+   }
   },
   "heroTitle": "ವಂಚನೆ ಕರೆಯ ಸುರಕ್ಷಿತ ಅಭ್ಯಾಸ",
   "heroText": "ಕರೆಯನ್ನು ನಾವೇ ಆರಿಸುತ್ತೇವೆ. ಯಾವುದೂ ನಿಜವಲ್ಲ.",
@@ -372,6 +433,8 @@ export const UI={
    "ಯಾರೆಂದು ಕರೆ ಸ್ವೀಕರಿಸಿದಾಗ ತಿಳಿಯುತ್ತದೆ."
   ],
   "another": "ಬೇರೆ ಕರೆ ಸ್ವೀಕರಿಸಿ",
-  "answerThis": "ಈ ಕರೆ ಸ್ವೀಕರಿಸಿ"
+  "answerThis": "ಈ ಕರೆ ಸ್ವೀಕರಿಸಿ",
+  "undo": "ಹಿಂದಿನ ಉತ್ತರ ಬದಲಿಸಿ",
+  "unclear": "ಉತ್ತರ ಸ್ಪಷ್ಟವಾಗಿರಲಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದಕ್ಕೆ ಅಂಕ ನೀಡಿಲ್ಲ. ಮತ್ತೆ ಬರೆಯಿರಿ, ಅಥವಾ ಮೇಲಿನ ಉತ್ತರ ಆರಿಸಿ."
  }
 }

@@ -11,13 +11,14 @@ Home with "Take a call" (never the last call again), six full calls of 6 to 8 tu
 Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios, passport stamps.
 
 ## Flow
-Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. Back undoes the last choice and its points.
+Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. During a call the logo, Back, Home, Esc and the browser's back button ask "Stop this call?"; there you can also change the last answer, which removes its points. Hang up never asks.
 
 ## Rules
 - Guest only: no login or accounts. Every practice starts fresh.
 - Calls are longer, natural conversations. The caller opens by name (an optional guest nickname, kept in memory and shown only in captions; never saved, spoken in audio or sent) ("Hello, is this ...?") because real scammers often know it.
-- Safe 2, unsure 1, risky 0. Score = earned / maximum, calculated by code. In typed replies AI only picks the category. Longer calls: hanging up or declining without a risky choice scores 100; falling for the trap is capped at 40.
-- "Practice only" on every screen. Fictional names. No real data collected. Only the chosen language is remembered, on the device.
+- Score, always worked out by code (src/lib/score.js): refuse or check 100, question 70, vague 45, agree 15, share, pay or install 0. Stage weights: greeting 5, familiarity 10, hook 15, pressure 25, trap 45; turns in one stage are averaged. Stages never reached count as 100, so hanging up early is rewarded. Decline scores 100. Falling for the trap: at most 40. Genuine calls use a table where asking and checking both score 100. AI only names the kind of a typed reply; unclear replies are never scored.
+- The result shows up to four bars (only what the call tested), the costliest reply, the best move and the change since the last try.
+- "Practice only" on every screen. Fictional names. No real data collected. Only the chosen language and the last score of each call are remembered, on the device.
 - The API key stays in the serverless function.
 - Free-tier Gemini inputs may be used by Google: never type personal details.
 

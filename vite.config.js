@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import {defineConfig,loadEnv} from 'vite'
 import react from '@vitejs/plugin-react'
 
@@ -18,4 +19,5 @@ function localApi(){
   }
   return {name:'local-api',configureServer:add,configurePreviewServer:add}
 }
-export default defineConfig({plugins:[react(),localApi()]})
+export default defineConfig({plugins:[react(),localApi()],
+  define:{__RECORDINGS__:JSON.stringify(fs.readdirSync('public/audio').filter(f=>f.endsWith('.mp3')))}})

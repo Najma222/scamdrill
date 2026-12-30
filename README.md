@@ -64,7 +64,7 @@ flowchart LR
 | --- | --- |
 | **React and Vite** | The app |
 | **[Sarvam AI](https://www.sarvam.ai/)** (Bulbul v3 text-to-speech) | Natural caller voices in English, Hindi and Kannada. They are made once and saved as MP3s, so the live site needs no Sarvam key |
-| **[Google Gemini](https://ai.google.dev/)** | Judges optional typed replies as safe, unsure or risky. The score itself is worked out by code |
+| **[Google Gemini](https://ai.google.dev/)** | Names the kind of an optional typed reply (refuse, question, vague, agree or share). The score itself is worked out by code |
 | **One Vercel function** (`api/chat.js`) | Keeps the Gemini key off the browser |
 
 If a line has no saved recording yet, the device's own voice reads it. If there is no voice or no AI, captions and buttons still work.
@@ -77,13 +77,13 @@ If a line has no saved recording yet, the device's own voice reads it. If there 
 - The app never asks for a real OTP, PIN, Aadhaar, bank or card number.
 - The optional guest name stays in memory. It is never saved, spoken aloud or sent.
 - Typed replies go to Google's Gemini. The guest name and long numbers are removed on the device first. Even so, don't type real details.
-- Only the chosen language is remembered on the device.
+- Only the chosen language and the last score of each call are remembered, on the device. Replies are never saved.
 
 > **Lost money or shared details in India?** Call **1930** and your bank straight away.
 
 ## Accessibility
 
-Large text, tap targets of at least 56px, visible focus, full keyboard use, no time limits, and no movement when reduced motion is on. Shortcuts: `1` `2` `3` to reply, `R` to replay, `Esc` to go back.
+Large text, tap targets of at least 56px, visible focus, full keyboard use, no time limits, and no movement when reduced motion is on. Shortcuts: `1` `2` `3` to reply, `R` to replay, `Esc` to go back. Leaving a call always asks first.
 
 ## Run it
 
@@ -108,6 +108,7 @@ Never commit `.env`.
 | `npm run dev` | Starts the app |
 | `npm run build` | Builds it for the web |
 | `npm run check:calls` | Checks languages, call length and masked numbers |
+| `npm run check:score` | Plays every call five ways and checks the scores |
 | `npm run voices` | Lists missing recordings and their character count. Sends nothing |
 | `npm run voices -- --yes` | Makes the missing recordings with Sarvam (needs `SARVAM_API_KEY`) |
 
