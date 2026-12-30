@@ -1,0 +1,365 @@
+[
+ {
+  "id": "police",
+  "title": {
+   "en": "Police call",
+   "hi": "पुलिस कॉल",
+   "kn": "ಪೊಲೀಸ್ ಕರೆ"
+  },
+  "about": {
+   "en": "A caller says he is a police officer.",
+   "hi": "फ़ोन करने वाला खुद को पुलिस अधिकारी बताता है।",
+   "kn": "ಕರೆ ಮಾಡಿದವರು ತಾವು ಪೊಲೀಸ್ ಅಧಿಕಾರಿ ಎನ್ನುತ್ತಾರೆ."
+  },
+  "steps": [
+   {
+    "scammer": {
+     "en": "This is Officer Rao, Cyber Police. A parcel with illegal items is in your name.",
+     "hi": "मैं साइबर पुलिस से ऑफिसर राव बोल रहा हूँ। आपके नाम के पार्सल में गैरकानूनी सामान मिला है।",
+     "kn": "ನಾನು ಸೈಬರ್ ಪೊಲೀಸ್‌ನಿಂದ ಅಧಿಕಾರಿ ರಾವ್ ಮಾತನಾಡುತ್ತಿದ್ದೇನೆ. ನಿಮ್ಮ ಹೆಸರಿನ ಪಾರ್ಸೆಲ್‌ನಲ್ಲಿ ಅಕ್ರಮ ವಸ್ತುಗಳಿವೆ."
+    },
+    "redFlag": {
+     "en": "A sudden accusation meant to scare you.",
+     "hi": "डराने के लिए अचानक लगाया गया आरोप।",
+     "kn": "ಹೆದರಿಸಲು ಮಾಡಿದ ದಿಢೀರ್ ಆರೋಪ."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "I will hang up and call the police myself",
+       "hi": "मैं फोन रखकर खुद पुलिस को कॉल करूँगा",
+       "kn": "ನಾನು ಕರೆ ಕಡಿತಗೊಳಿಸಿ ಸ್ವತಃ ಪೊಲೀಸರಿಗೆ ಕರೆ ಮಾಡುತ್ತೇನೆ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Good. Check using an official number.",
+       "hi": "सही। सरकारी नंबर से जाँच करें।",
+       "kn": "ಸರಿ. ಅಧಿಕೃತ ಸಂಖ್ಯೆಯಿಂದ ಪರಿಶೀಲಿಸಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Which parcel?",
+       "hi": "कौन सा पार्सल?",
+       "kn": "ಯಾವ ಪಾರ್ಸೆಲ್?"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "Talking on keeps the scammer in control.",
+       "hi": "बात करते रहने से ठग का नियंत्रण बना रहता है।",
+       "kn": "ಮಾತು ಮುಂದುವರಿಸಿದರೆ ವಂಚಕನ ಹಿಡಿತ ಉಳಿಯುತ್ತದೆ."
+      }
+     },
+     {
+      "text": {
+       "en": "Please help me, what should I do?",
+       "hi": "कृपया बताइए मैं क्या करूँ?",
+       "kn": "ದಯವಿಟ್ಟು ನಾನು ಏನು ಮಾಡಬೇಕು ಹೇಳಿ?"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "Fear is what the caller wants.",
+       "hi": "कॉल करने वाला आपको डराना ही चाहता है।",
+       "kn": "ನೀವು ಹೆದರಬೇಕೆಂಬುದೇ ಅವರ ಉದ್ದೇಶ."
+      }
+     }
+    ]
+   },
+   {
+    "scammer": {
+     "en": "You are under digital arrest. Stay on video and tell nobody.",
+     "hi": "आप डिजिटल अरेस्ट में हैं। वीडियो पर बने रहिए और किसी को मत बताइए।",
+     "kn": "ನೀವು ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್‌ನಲ್ಲಿದ್ದೀರಿ. ವಿಡಿಯೋದಲ್ಲೇ ಇರಿ, ಯಾರಿಗೂ ಹೇಳಬೇಡಿ."
+    },
+    "redFlag": {
+     "en": "There is no digital arrest in law. Secrecy is a warning sign.",
+     "hi": "कानून में डिजिटल अरेस्ट जैसा कुछ नहीं है। छिपाने को कहना खतरे का संकेत है।",
+     "kn": "ಕಾನೂನಿನಲ್ಲಿ ಡಿಜಿಟಲ್ ಅರೆಸ್ಟ್ ಎಂಬುದಿಲ್ಲ. ಗುಟ್ಟಾಗಿಡಲು ಹೇಳುವುದು ಅಪಾಯದ ಸೂಚನೆ."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "I am ending this call and telling my family",
+       "hi": "मैं कॉल काटकर अपने परिवार को बताऊँगा",
+       "kn": "ನಾನು ಕರೆ ಕಡಿತಗೊಳಿಸಿ ಮನೆಯವರಿಗೆ ಹೇಳುತ್ತೇನೆ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Right. Tell someone you trust.",
+       "hi": "सही। किसी भरोसेमंद को बताएँ।",
+       "kn": "ಸರಿ. ನಂಬಿಕಸ್ಥರಿಗೆ ತಿಳಿಸಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Can I call you later?",
+       "hi": "क्या मैं बाद में कॉल करूँ?",
+       "kn": "ನಾನು ನಂತರ ಕರೆ ಮಾಡಲೇ?"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "End the call and verify.",
+       "hi": "कॉल काटकर जाँच करें।",
+       "kn": "ಕರೆ ಕಡಿತಗೊಳಿಸಿ ಪರಿಶೀಲಿಸಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Okay, I will not tell anyone",
+       "hi": "ठीक है, मैं किसी को नहीं बताऊँगा",
+       "kn": "ಸರಿ, ಯಾರಿಗೂ ಹೇಳುವುದಿಲ್ಲ"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "Secrecy isolates you.",
+       "hi": "छिपाने से आप अकेले पड़ जाते हैं।",
+       "kn": "ಗುಟ್ಟು ನಿಮ್ಮನ್ನು ಒಂಟಿಯಾಗಿಸುತ್ತದೆ."
+      }
+     }
+    ]
+   },
+   {
+    "scammer": {
+     "en": "Transfer the money now to a safe account for checking.",
+     "hi": "जाँच के लिए अभी पैसे सुरक्षित खाते में ट्रांसफर कीजिए।",
+     "kn": "ಪರಿಶೀಲನೆಗಾಗಿ ಈಗಲೇ ಹಣವನ್ನು ಸುರಕ್ಷಿತ ಖಾತೆಗೆ ವರ್ಗಾಯಿಸಿ."
+    },
+    "redFlag": {
+     "en": "A demand to move money urgently.",
+     "hi": "तुरंत पैसे भेजने की माँग।",
+     "kn": "ತುರ್ತಾಗಿ ಹಣ ಕಳುಹಿಸಲು ಬೇಡಿಕೆ."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "No. I will report this to 1930",
+       "hi": "नहीं। मैं 1930 पर शिकायत करूँगा",
+       "kn": "ಇಲ್ಲ. ನಾನು 1930ಕ್ಕೆ ದೂರು ನೀಡುತ್ತೇನೆ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Correct.",
+       "hi": "बिल्कुल सही।",
+       "kn": "ಸರಿಯಾದ ನಿರ್ಧಾರ."
+      }
+     },
+     {
+      "text": {
+       "en": "Send me a written notice first",
+       "hi": "पहले लिखित नोटिस भेजिए",
+       "kn": "ಮೊದಲು ಲಿಖಿತ ನೋಟಿಸ್ ಕಳುಹಿಸಿ"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "A fake notice is easy to make.",
+       "hi": "नकली नोटिस बनाना आसान है।",
+       "kn": "ನಕಲಿ ನೋಟಿಸ್ ತಯಾರಿಸುವುದು ಸುಲಭ."
+      }
+     },
+     {
+      "text": {
+       "en": "I will transfer it",
+       "hi": "मैं पैसे भेज देता हूँ",
+       "kn": "ನಾನು ಹಣ ಕಳುಹಿಸುತ್ತೇನೆ"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "The money would likely be lost.",
+       "hi": "पैसे डूबने की पूरी आशंका है।",
+       "kn": "ಹಣ ಕಳೆದುಕೊಳ್ಳುವ ಸಾಧ್ಯತೆ ಹೆಚ್ಚು."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kyc",
+  "title": {
+   "en": "Bank KYC message",
+   "hi": "बैंक KYC संदेश",
+   "kn": "ಬ್ಯಾಂಕ್ KYC ಸಂದೇಶ"
+  },
+  "about": {
+   "en": "A message says your bank account will close.",
+   "hi": "संदेश कहता है कि आपका बैंक खाता बंद हो जाएगा।",
+   "kn": "ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆ ಮುಚ್ಚಲಿದೆ ಎಂದು ಸಂದೇಶ ಹೇಳುತ್ತದೆ."
+  },
+  "steps": [
+   {
+    "scammer": {
+     "en": "Sunrise Bank: your account closes today. Update KYC at the link.",
+     "hi": "सनराइज़ बैंक: आपका खाता आज बंद हो जाएगा। लिंक पर KYC अपडेट करें।",
+     "kn": "ಸನ್‌ರೈಸ್ ಬ್ಯಾಂಕ್: ನಿಮ್ಮ ಖಾತೆ ಇಂದು ಮುಚ್ಚಲಿದೆ. ಲಿಂಕ್‌ನಲ್ಲಿ KYC ನವೀಕರಿಸಿ."
+    },
+    "redFlag": {
+     "en": "Urgency and a link in a message.",
+     "hi": "संदेश में जल्दबाज़ी और लिंक।",
+     "kn": "ಸಂದೇಶದಲ್ಲಿ ಅವಸರ ಮತ್ತು ಲಿಂಕ್."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "I will check in the bank's own app or branch",
+       "hi": "मैं बैंक के ऐप या शाखा में जाँच करूँगा",
+       "kn": "ನಾನು ಬ್ಯಾಂಕಿನ ಆ್ಯಪ್ ಅಥವಾ ಶಾಖೆಯಲ್ಲಿ ಪರಿಶೀಲಿಸುತ್ತೇನೆ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Good.",
+       "hi": "सही।",
+       "kn": "ಸರಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "I will reply asking if this is real",
+       "hi": "मैं जवाब देकर पूछूँगा कि क्या यह असली है",
+       "kn": "ಇದು ನಿಜವೇ ಎಂದು ಉತ್ತರಿಸಿ ಕೇಳುತ್ತೇನೆ"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "Replying shows your number is active.",
+       "hi": "जवाब देने से पता चलता है कि आपका नंबर चालू है।",
+       "kn": "ಉತ್ತರಿಸಿದರೆ ನಿಮ್ಮ ಸಂಖ್ಯೆ ಸಕ್ರಿಯವೆಂದು ತಿಳಿಯುತ್ತದೆ."
+      }
+     },
+     {
+      "text": {
+       "en": "Open the link",
+       "hi": "लिंक खोलें",
+       "kn": "ಲಿಂಕ್ ತೆರೆಯಿರಿ"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "Links can lead to fake pages.",
+       "hi": "लिंक नकली पेज पर ले जा सकता है।",
+       "kn": "ಲಿಂಕ್ ನಕಲಿ ಪುಟಕ್ಕೆ ಕರೆದೊಯ್ಯಬಹುದು."
+      }
+     }
+    ]
+   },
+   {
+    "scammer": {
+     "en": "Caller: tell me the OTP you received to keep your account open.",
+     "hi": "खाता चालू रखने के लिए आपको मिला OTP बताइए।",
+     "kn": "ಖಾತೆ ಚಾಲ್ತಿಯಲ್ಲಿರಲು ನಿಮಗೆ ಬಂದ OTP ಹೇಳಿ."
+    },
+    "redFlag": {
+     "en": "Banks do not ask for your OTP.",
+     "hi": "बैंक आपसे OTP नहीं माँगते।",
+     "kn": "ಬ್ಯಾಂಕ್‌ಗಳು OTP ಕೇಳುವುದಿಲ್ಲ."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "Never. I am hanging up",
+       "hi": "बिल्कुल नहीं। मैं फोन काट रहा हूँ",
+       "kn": "ಖಂಡಿತ ಇಲ್ಲ. ನಾನು ಕರೆ ಕಡಿತಗೊಳಿಸುತ್ತೇನೆ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Correct.",
+       "hi": "सही।",
+       "kn": "ಸರಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Why do you need it?",
+       "hi": "आपको यह क्यों चाहिए?",
+       "kn": "ನಿಮಗೆ ಅದು ಯಾಕೆ ಬೇಕು?"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "Do not debate; hang up.",
+       "hi": "बहस न करें, फोन काट दें।",
+       "kn": "ವಾದಿಸಬೇಡಿ, ಕರೆ ಕಡಿತಗೊಳಿಸಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Read out the OTP",
+       "hi": "OTP बता दें",
+       "kn": "OTP ಹೇಳಿ"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "An OTP can let them take your money.",
+       "hi": "OTP से वे आपके पैसे निकाल सकते हैं।",
+       "kn": "OTP ಬಳಸಿ ನಿಮ್ಮ ಹಣ ತೆಗೆಯಬಹುದು."
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "upi",
+  "title": {
+   "en": "UPI request",
+   "hi": "UPI रिक्वेस्ट",
+   "kn": "UPI ವಿನಂತಿ"
+  },
+  "about": {
+   "en": "Someone offers to send you money.",
+   "hi": "कोई आपको पैसे भेजने की बात करता है।",
+   "kn": "ಯಾರೋ ನಿಮಗೆ ಹಣ ಕಳುಹಿಸುವುದಾಗಿ ಹೇಳುತ್ತಾರೆ."
+  },
+  "steps": [
+   {
+    "scammer": {
+     "en": "I am sending you 2,000 rupees. Accept my request and enter your PIN.",
+     "hi": "मैं आपको 2,000 रुपये भेज रहा हूँ। रिक्वेस्ट स्वीकार करके अपना PIN डालिए।",
+     "kn": "ನಾನು ನಿಮಗೆ 2,000 ರೂಪಾಯಿ ಕಳುಹಿಸುತ್ತಿದ್ದೇನೆ. ವಿನಂತಿ ಸ್ವೀಕರಿಸಿ ನಿಮ್ಮ PIN ಹಾಕಿ."
+    },
+    "redFlag": {
+     "en": "You never need a PIN to receive money.",
+     "hi": "पैसे पाने के लिए कभी PIN नहीं डालना पड़ता।",
+     "kn": "ಹಣ ಪಡೆಯಲು PIN ಹಾಕಬೇಕಾಗಿಲ್ಲ."
+    },
+    "choices": [
+     {
+      "text": {
+       "en": "Decline and block",
+       "hi": "अस्वीकार करके ब्लॉक करें",
+       "kn": "ತಿರಸ್ಕರಿಸಿ ಬ್ಲಾಕ್ ಮಾಡಿ"
+      },
+      "points": 2,
+      "feedback": {
+       "en": "Correct.",
+       "hi": "सही।",
+       "kn": "ಸರಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Send one rupee first",
+       "hi": "पहले एक रुपया भेजें",
+       "kn": "ಮೊದಲು ಒಂದು ರೂಪಾಯಿ ಕಳುಹಿಸಿ"
+      },
+      "points": 1,
+      "feedback": {
+       "en": "Do not engage with the request.",
+       "hi": "ऐसी रिक्वेस्ट से न उलझें।",
+       "kn": "ಇಂತಹ ವಿನಂತಿಗೆ ಸ್ಪಂದಿಸಬೇಡಿ."
+      }
+     },
+     {
+      "text": {
+       "en": "Enter my PIN",
+       "hi": "अपना PIN डालें",
+       "kn": "ನನ್ನ PIN ಹಾಕುತ್ತೇನೆ"
+      },
+      "points": 0,
+      "feedback": {
+       "en": "Entering the PIN sends money.",
+       "hi": "PIN डालने से पैसे कट जाते हैं।",
+       "kn": "PIN ಹಾಕಿದರೆ ಹಣ ಕಡಿತವಾಗುತ್ತದೆ."
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,52 @@
+# PRD: ScamDrill (updated 29 Dec 2026)
+
+## Goal and users
+Elderly people and others new to digital scams practise responding safely.
+
+## Dates (IST)
+Round 2: 29 Dec 11:59 PM. Round 3: 30 Dec to 1 Jan (GitHub, live link, video), only if shortlisted.
+
+## Already in the starter
+Home, three drills, shuffled choices, score, warning signs, voice button, typed AI reply with fallback, unDraw art. English, Hindi and Kannada.
+
+## Flow
+Language (first visit) -> home -> intro -> drill step (message, voice, 3 choices or typed reply) -> next step -> result -> home. Back undoes the last choice and its points.
+
+## Rules
+- Guest only: no login or accounts. Every practice starts fresh.
+- Calls are longer, natural conversations. The caller opens by name ("Hello, is this ...?") because real scammers often know it.
+- Safe 2, unsure 1, risky 0. Score = earned / maximum, calculated by code. In typed replies AI only picks the category.
+- "Practice only" on every screen. Fictional names. No real data collected. Only the chosen language is remembered, on the device.
+- The API key stays in the serverless function.
+- Free-tier Gemini inputs may be used by Google: never type personal details.
+
+## Step by step
+1. Install Node.js (current LTS) and Git.
+2. Unzip, open a terminal in the folder, run `npm install`.
+3. `npm run dev` and test the button drills (typed replies will not work here).
+4. Create a free key in Google AI Studio. Copy `.env.example` to `.env` and paste it.
+5. `npx vercel dev` (log in when asked) and test typed replies.
+6. Push to a public GitHub repo. Check that `.env` is not in it.
+7. Import the repo in Vercel, add GEMINI_API_KEY and GEMINI_MODEL in Environment Variables, deploy.
+8. Open the live link on a phone in a private window.
+
+## Next work, in order
+1. Test all drills with AI on and off.
+2. One more language (Hindi or Kannada): add translated text, set the voice language, pass it to api/chat.js.
+3. Larger text toggle and keyboard check.
+4. Ask 3-5 people to try it, with consent; fix what confuses them.
+5. Record a 2-minute video: problem 20s, drill with a mistake 60s, result 25s, impact 15s.
+
+## Done when
+- All drills finish on a phone, with AI on and off.
+- No key in the repo or browser.
+- A first-time user finishes without help.
+
+## Not building
+Real calls or SMS, accounts, database, scam detection.
+
+## Credits
+Illustrations: unDraw (undraw.co).
+
+## Voices
+Sarvam Bulbul v3. Run `npm run voices` once; MP3s are saved in public/audio and committed. No Sarvam key is needed on the live site. AI replies use the browser voice, which may lack Hindi or Kannada on some devices. Have Hindi and Kannada text checked by a fluent speaker.
