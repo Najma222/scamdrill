@@ -109,7 +109,7 @@ Never commit `.env`.
 
 ## What's next
 
-- [ ] Spoken AI calls for every scam (the electricity call is first)
+- [x] Spoken AI calls for every scam
 - [ ] A "That's suspicious" button during calls
 - [ ] Genuine calls, so people learn to check rather than fear every call
 - [ ] More scenarios, and passport stamps

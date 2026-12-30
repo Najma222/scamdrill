@@ -2,8 +2,8 @@ import {useEffect,useImperativeHandle,useRef,useState} from 'react'
 import {flushSync} from 'react-dom'
 import {review} from '../lib/score.js'
 import {lastScore,saveScore} from '../lib/history.js'
-import {PLAN,caption,redact,spoken} from '../lib/call.js'
-import {speak,stop,unlock} from '../lib/voice.js'
+import {PLAN,audioFile,caption,redact,spoken} from '../lib/call.js'
+import {recorded,speak,stop,unlock} from '../lib/voice.js'
 import {allow,canListen,listen,wake} from '../lib/mic.js'
 import {focusField} from '../lib/viewport.js'
 import Icon from './Icon.jsx'
@@ -42,7 +42,7 @@ export default function LiveCall({call,lang,u,name,onAnother,onScripted,control}
   function scripted(n){
     const t=call.turns[plan[n]], pool=t.lines.map((l,i)=>i).filter(i=>(t.lines[i].level==='tricky')===(level==='tricky')), use=pool.length ? pool : t.lines.map((l,i)=>i).filter(i=>!t.lines[i].level)
     const i=use[Math.floor(Math.random()*use.length)]
-    return {show:caption(t.lines[i],lang,call,guest),say:spoken(t.lines[i],lang,call),plain:caption(t.lines[i],lang,call,''),voice:{callId:call.id,turn:plan[n],line:i},replies:replies(n)}
+    return {show:caption(t.lines[i],lang,call,guest),say:spoken(t.lines[i],lang,call),plain:caption(t.lines[i],lang,call,''),file:audioFile(call,plan[n],i,lang),voice:{callId:call.id,turn:plan[n],line:i},replies:replies(n)}
   }
   // On a trap the "yes" button always comes from the script, so it stays clearly pretend.
   function replies(n,ai){
@@ -53,7 +53,7 @@ export default function LiveCall({call,lang,u,name,onAnother,onScripted,control}
   async function callerSays(n,l){
     const run=g.run
     g.step=n; g.lines[n]=l; g.audio=null; setStep(n); setLine(l); setTurn('thinking'); setUnheard('')
-    if(g.sound){ const out=await request('/api/say',{lang,pass:g.pass,...l.voice}); if(run!==g.run) return; if(out?.audio) g.audio='data:audio/mpeg;base64,'+out.audio }
+    if(g.sound && !recorded(l.file)){ const out=await request('/api/say',{lang,pass:g.pass,...l.voice}); if(run!==g.run) return; if(out?.audio) g.audio='data:audio/mpeg;base64,'+out.audio }
     await held()
     if(run===g.run) play()
   }
@@ -63,7 +63,7 @@ export default function LiveCall({call,lang,u,name,onAnother,onScripted,control}
     if(!g.sound) return yourTurn()
     stop(); setTurn('speaking')
     // The microphone opens only once the caller has finished.
-    speak(g.lines[g.step].say,lang,'',why=>{ if(run!==g.run) return; setUnheard(why||''); yourTurn() },g.audio)
+    speak(g.lines[g.step].say,lang,g.lines[g.step].file||'',why=>{ if(run!==g.run) return; setUnheard(why||''); yourTurn() },g.audio)
   }
   function yourTurn(){ setTurn('yours'); if(g.mic) hear() }
 

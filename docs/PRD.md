@@ -13,11 +13,11 @@ Next: spoken replies, "That's suspicious" button, genuine calls, more scenarios,
 ## Flow
 Language (first visit) -> home -> "This is practice" -> guest name and level -> ringing -> call (listen, reply, feedback) x 6 to 8 -> result -> same call again, or another. During a call the logo, Back, Home, Esc and the browser's back button ask "Stop this call?"; there you can also change the last answer, which removes its points. Hang up never asks.
 
-## Live AI call (electricity scam only, for now)
+## Live AI call (all six calls)
 Setup (warning, privacy note, level) -> microphone permission, or type -> ringing -> up to 8 turns -> result.
 - Loop: caller speaks -> microphone opens -> user speaks -> Sarvam turns it into text -> Gemini names the reply and writes the caller's next words -> Sarvam speaks them. The microphone is never open while the caller speaks, and is released after every reply.
 - The app controls the stages (PLAN in src/lib/call.js), the score and the end. Gemini returns only user_intent, caller_line, tactic and suggested_replies.
-- Listening ends after 1.8 seconds of silence, 9 seconds without speech, or 20 seconds. Not heard or unclear: ask once more, then buttons or typing. Never scored.
+- Listening ends after 1.3 seconds of silence, 9 seconds without speech, or 20 seconds. Not heard or unclear: ask once more, then buttons or typing. Never scored.
 - AI slower than 6 seconds: the caller uses a script line. Voice failing: the phone's voice, then "Tap to hear".
 - Names, and numbers in digits or words, are removed before Gemini. Recordings and words are never saved or logged.
 - Server functions: api/start.js, api/live.js, api/listen.js, api/say.js. Only lines our server wrote can be spoken.

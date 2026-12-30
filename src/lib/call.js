@@ -30,7 +30,8 @@ export function makeRun(call,level,last){
 }
 
 // The live AI call goes through these turns in order, one reply each. The app, not the AI, decides the stage.
-export const PLAN={power:['open','claim','problem','small','urgency','secrecy','trap1','trap2']}
+const STEPS=['open','claim','problem','small','urgency','secrecy','trap1','trap2']
+export const PLAN={ration:['open','record','offer','small','urgency','secrecy','otp','link'],police:STEPS,kyc:STEPS,upi:STEPS,power:STEPS,job:STEPS}
 
 // Spoken numbers. Three or more in a row are treated as a code, a phone or an account number.
 const NUMBERS=`zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty thirty forty fifty sixty seventy eighty ninety hundred thousand double triple oh

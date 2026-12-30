@@ -1,7 +1,8 @@
 // Plays a saved MP3, or the device's own voice when there is no recording.
 // onDone runs once: with nothing when speech ends or stops, or with 'blocked' or 'novoice' when nothing could be heard.
 /* global __RECORDINGS__ */
-const recorded=new Set(__RECORDINGS__) // file names, listed when the site is built, so no time is lost asking for missing ones
+const files=new Set(__RECORDINGS__) // file names, listed when the site is built, so no time is lost asking for missing ones
+export const recorded=file=>files.has(file)
 const synth=window.speechSynthesis
 let current=null, player=null
 synth?.getVoices() // phones load this list late, so ask early
@@ -28,7 +29,7 @@ function deviceVoice(lang){
 export function speak(text,lang,file,onDone,ready){
   stop()
   const a=element()
-  let timer, utter=null, over=false, held=false, useDevice=!ready && !recorded.has(file)
+  let timer, utter=null, over=false, held=false, useDevice=!ready && !recorded(file)
   const device=()=>{ useDevice=true; if(over || held) return
     const voice=synth ? deviceVoice(lang) : null
     if(voice===null) return me.end('novoice')

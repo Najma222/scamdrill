@@ -99,7 +99,7 @@ export default function App(){
         <h1 tabIndex="-1" data-focus>{u.introTitle}</h1>
         <p className="lead"><b>{surprise ? u.surprise[0] : call.title[lang]}</b>{surprise ? u.surprise[1] : call.about[lang]}</p>
         <ul className="points">{u.intro.map(t=><li key={t}><Icon name="check"/><span>{t}</span></li>)}</ul>
-        {!surprise && PLAN[call.id] ? <div className="actions"><button className="primary big" onClick={()=>start(true)}><Icon name="mic"/>{u.live.start}</button>
+        {PLAN[call.id] ? <div className="actions"><button className="primary big" onClick={()=>start(true)}><Icon name="mic"/>{u.live.start}</button>
           <button onClick={()=>start(false)}>{u.live.buttons}</button></div>
           : <button className="primary big" onClick={()=>start(false)}>{u.start}</button>}</section>}
 

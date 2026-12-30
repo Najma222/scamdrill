@@ -1,5 +1,5 @@
 // Records one spoken reply. Listening starts when asked, ends after a short silence, and the microphone is released each time.
-const RATE=16000, SILENCE=1800, WAIT=9000, LONGEST=20000 // milliseconds; the pause allows for slow speakers
+const RATE=16000, SILENCE=1300, WAIT=9000, LONGEST=20000 // milliseconds; the pause allows for slow speakers
 const Context=window.AudioContext||window.webkitAudioContext
 let context=null
 
@@ -29,7 +29,7 @@ export function listen({onLevel,onVoice}){
   let stream=null, node=null, source=null, over=false, finish
   const done=new Promise(r=>finish=r), chunks=[]
   const end=result=>{ if(over) return; over=true; clearTimeout(limit); if(node) node.onaudioprocess=null; source?.disconnect(); node?.disconnect(); stream?.getTracks().forEach(t=>t.stop()); finish(result) }
-  let time=0, quiet=0, loud=0, heard=false, floor=0.01
+  let time=0, quiet=0, loud=0, heard=false, floor=0, peak=0, blocks=0
   const give=()=>end(heard ? {audio:wav(chunks,context.sampleRate)} : {why:'silence'})
   let limit=setTimeout(()=>end({why:'mic'}),15000) // no sound data at all
   open().then(async s=>{
@@ -45,8 +45,12 @@ export function listen({onLevel,onVoice}){
       const level=Math.sqrt(sum/data.length)
       clearTimeout(limit); limit=setTimeout(()=>end({why:'mic'}),4000)
       time+=ms; chunks.push(new Float32Array(data)); onLevel?.(Math.min(1,level*8))
-      const speech=level>Math.max(0.012,floor*2.5)
-      if(speech){ loud+=ms; quiet=0 } else { quiet+=ms; if(quiet>300 && !heard) loud=0; floor=floor*0.9+Math.min(level,0.05)*0.1 }
+      // Phones turn up the background noise, so speech is judged against the quietest and loudest sound so far.
+      // The first moments set the noise level; after that it drops quickly, and rises slowly until someone speaks.
+      floor=blocks++<3 ? Math.min(0.03,blocks===1 ? level : Math.min(floor,level)) : level<floor ? floor*0.3+level*0.7 : heard ? floor : Math.min(0.05,floor*1.02+0.00005)
+      peak=Math.max(level,peak*0.985)
+      const speech=blocks>3 && level>Math.max(0.012,floor*1.9,heard ? peak*0.2 : 0)
+      if(speech){ loud+=ms; quiet=0 } else { quiet+=ms; if(quiet>300 && !heard) loud=0 }
       if(!heard && loud>180){ heard=true; onVoice?.() }
       if(!heard && chunks.length>8) chunks.shift() // keep only the moment before speech
       if((heard && quiet>SILENCE) || (!heard && time>WAIT) || time>LONGEST) give()
